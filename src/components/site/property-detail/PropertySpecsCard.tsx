@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   GraduationCap,
   Hospital,
-  MapPin,
   Plane,
   Route as HighwayIcon,
   ShoppingBag,
@@ -185,30 +184,6 @@ export function PropertySpecsCard({ property }: { property: Property }) {
               );
             })}
           </ul>
-        </section>
-      ) : null}
-
-      {property.mapQuery ? (
-        <section aria-labelledby="map-heading" className="border-t border-border pt-10">
-          <div className="flex items-center justify-between gap-4">
-            <h2 id="map-heading" className="text-3xl">
-              Location Map
-            </h2>
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
-              <MapPin className="size-3.5 text-gold-deep" aria-hidden="true" />
-              {property.location}
-            </span>
-          </div>
-          <div className="mt-5 h-72 overflow-hidden border border-border bg-sand">
-            <iframe
-              title={`Map showing ${property.title}`}
-              src={`https://www.google.com/maps?q=${encodeURIComponent(property.mapQuery)}&output=embed`}
-              loading="lazy"
-              sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="size-full border-0 grayscale-[25%]"
-            />
-          </div>
         </section>
       ) : null}
     </div>

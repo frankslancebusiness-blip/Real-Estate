@@ -1,5 +1,6 @@
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Sparkles, Trash2 } from "lucide-react";
 import {
+  CATEGORY_SAMPLE_PRESETS,
   CATEGORY_SPEC_FIELDS,
   landmarkTypeValues,
   resolveCategoryKind,
@@ -49,16 +50,34 @@ export function AdminCategorySpecFields({
     onLandmarksChange([...landmarks, { category: "Metro Station", name: "", distance: "" }]);
   }
 
+  function applySamplePreset() {
+    const preset = CATEGORY_SAMPLE_PRESETS[kind];
+    onSpecsChange(preset.specs);
+    if (preset.bedrooms) onBedroomsChange(preset.bedrooms);
+    if (preset.bathrooms) onBathroomsChange(preset.bathrooms);
+    onLandmarksChange(preset.landmarks);
+  }
+
   return (
     <div className="space-y-5 border border-border bg-sand/45 p-5">
-      <div>
-        <p className="eyebrow text-[0.65rem] text-gold-deep">
-          Category Specifications ({typeLabel})
-        </p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Relevant fields automatically adapt for this property category. Empty fields stay hidden
-          on the property page.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="eyebrow text-[0.65rem] text-gold-deep">
+            Property Specifications ({typeLabel})
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Relevant fields automatically adapt for this property category. Empty fields stay hidden
+            on the property page.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={applySamplePreset}
+          className="eyebrow inline-flex cursor-pointer items-center gap-1.5 border border-gold-deep/50 bg-card px-3 py-1.5 text-[0.6rem] text-ink transition-colors hover:bg-ink hover:text-ink-foreground"
+        >
+          <Sparkles className="size-3.5 text-gold-deep" aria-hidden="true" />
+          Fill Sample Specs
+        </button>
       </div>
 
       {showRooms ? (

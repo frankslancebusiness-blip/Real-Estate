@@ -19,6 +19,7 @@ import {
   type LandRecord,
 } from "../types";
 import { AdminCategorySpecFields } from "./AdminCategorySpecFields";
+import { AdminDetailsPreview } from "./AdminDetailsPreview";
 import { AdminImageUpload } from "./AdminImageUpload";
 
 type Props = {
@@ -509,6 +510,22 @@ export function AdminPostForm({ publicSiteUrl, onPublished, onViewPublished }: P
             ) : null}
           </div>
         </div>
+
+        <AdminDetailsPreview
+          type={type}
+          categories={[category]}
+          price={pricePreview}
+          areaSqFt={Number.isFinite(numArea) && numArea > 0 ? numArea : 2400}
+          areaUnit={areaUnit}
+          {...(bedrooms ? { bedrooms: Number(bedrooms) } : {})}
+          {...(bathrooms ? { bathrooms: Number(bathrooms) } : {})}
+          negotiable={negotiable}
+          summary={summary}
+          description={description}
+          amenities={previewAmenities}
+          specs={specs}
+          landmarks={landmarks}
+        />
       </aside>
     </div>
   );

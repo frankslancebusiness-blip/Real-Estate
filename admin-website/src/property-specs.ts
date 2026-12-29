@@ -226,3 +226,349 @@ export function resolveCategoryKind(typeLabel: string, categories: readonly stri
   }
   return "residential-plot";
 }
+
+export type SpecDisplayItem = {
+  label: string;
+  value: string;
+};
+
+function cleanSpec(value: unknown): string | undefined {
+  if (typeof value === "number" && Number.isFinite(value) && value > 0) return String(value);
+  if (typeof value === "string") {
+    const t = value.trim();
+    return t.length > 0 ? t : undefined;
+  }
+  return undefined;
+}
+
+function parsePriceRupees(priceText: string): number | undefined {
+  const m = /₹\s*([\d.]+)\s*(Cr|Lakh)/i.exec(priceText);
+  if (!m?.[1] || !m[2]) return undefined;
+  const num = Number(m[1]);
+  if (!Number.isFinite(num) || num <= 0) return undefined;
+  return m[2].toLowerCase() === "cr" ? num * 10_000_000 : num * 100_000;
+}
+
+function formatCroreShort(rupees: number): string {
+  const cr = rupees / 10_000_000;
+  if (cr >= 1) return `₹${Math.round(cr * 100) / 100} Cr`;
+  return `₹${Math.round((rupees / 100_000) * 10) / 10} Lakh`;
+}
+
+export function calculateAdminPricePerUnit(
+  priceText: string,
+  areaSqFt: number,
+  areaUnit: AreaUnit = "sq.ft",
+  specs?: PropertySpecs,
+): string | null {
+  const rupees = parsePriceRupees(priceText);
+  if (!rupees || !Number.isFinite(areaSqFt) || areaSqFt <= 0) return null;
+  if (areaUnit === "acres") {
+    const acresMatch = specs?.totalLandArea?.match(/([\d.]+)/);
+    const acres = acresMatch ? Number(acresMatch[1]) : areaSqFt / 43_560;
+    if (acres > 0) return `${formatCroreShort(Math.round(rupees / acres))} / Acre`;
+  }
+  if (areaUnit === "sq.yd") {
+    return `₹${Math.round(rupees / (areaSqFt / 9)).toLocaleString("en-IN")} / sq.yd`;
+  }
+  if (areaUnit === "guntas") {
+    return `₹${Math.round(rupees / (areaSqFt / 1089)).toLocaleString("en-IN")} / Gunta`;
+  }
+  if (areaUnit === "cents") {
+    return `₹${Math.round(rupees / (areaSqFt / 435.6)).toLocaleString("en-IN")} / Cent`;
+  }
+  return `₹${Math.round(rupees / areaSqFt).toLocaleString("en-IN")} / sq.ft`;
+}
+
+export function extractAdminSpecRows(input: {
+  type: string;
+  categories: readonly string[];
+  price: string;
+  areaSqFt: number;
+  areaUnit?: AreaUnit;
+  bedrooms?: number;
+  bathrooms?: number;
+  specs?: PropertySpecs;
+}): SpecDisplayItem[] {
+  const kind = resolveCategoryKind(input.type, input.categories);
+  const s = input.specs ?? {};
+  const unit = input.areaUnit ?? "sq.ft";
+  const areaDisplay =
+    unit === "acres"
+      ? `${(input.areaSqFt / 43_560).toFixed(2).replace(/\.00$/, "")} Acres`
+      : `${input.areaSqFt.toLocaleString("en-IN")} ${unit}`;
+  const pricePerUnit = calculateAdminPricePerUnit(input.price, input.areaSqFt, unit, s);
+  const rows: SpecDisplayItem[] = [];
+  const push = (label: string, val: unknown) => {
+    const v = cleanSpec(val);
+    if (v && !rows.some((r) => r.label === label)) rows.push({ label, value: v });
+  };
+
+  if (kind === "apartment") {
+    push("Configuration", s.bhk ?? (input.bedrooms ? `${input.bedrooms} BHK` : undefined));
+    push("Super Area", s.superBuiltUpArea ?? areaDisplay);
+    push("Status", s.propertyStatus);
+    push("Floor", s.floorNumber && s.totalFloors ? `${s.floorNumber} out of ${s.totalFloors}` : s.floorNumber);
+    push("Transaction", s.transactionType);
+    push("Furnishing", s.furnishingStatus);
+    push("Facing", s.facing);
+    push("Bedrooms", input.bedrooms);
+    push("Bathrooms", input.bathrooms);
+    push("Balconies", s.balconies);
+    push("Carpet Area", s.carpetArea);
+    push("Car Parking", s.carParking);
+    push("Lift", s.liftAvailability);
+    push("Ownership", s.ownershipType);
+    push("Maintenance", s.maintenanceCharges);
+  } else if (kind === "residential-plot") {
+    push("Plot Area", s.plotArea ?? areaDisplay);
+    const dims = s.plotLength && s.plotWidth ? `${s.plotLength.replace(/\s*ft$/i, "")} × ${s.plotWidth.replace(/\s*ft$/i, "")} ft` : undefined;
+    push("Dimensions", dims);
+    push("Facing", s.facing);
+    push("Road Width", s.roadWidth);
+    push("Price / sq.ft", pricePerUnit);
+    push("Transaction", s.transactionType);
+    push("Ownership", s.ownershipType);
+    push("Corner Plot", s.cornerPlot);
+    push("Boundary Wall", s.boundaryWall);
+    push("Gated Community", s.gatedCommunity);
+    push("Permitted Floors", s.permittedFloors);
+    push("Approval", s.approvalAuthority);
+    push("Water Supply", s.waterSupply);
+    push("Electricity", s.electricityAvailability);
+    push("Possession", s.possessionStatus);
+  } else if (kind === "agricultural-land") {
+    push("Land Area", s.totalLandArea ?? s.areaInUnits ?? areaDisplay);
+    push("Area Details", s.areaInUnits);
+    push("Price / Acre", pricePerUnit);
+    push("Soil Type", s.soilType);
+    push("Water Source", s.waterSource);
+    push("Borewell", s.borewellAvailability);
+    push("Road Access", s.roadAccess);
+    push("Road Width", s.roadWidth);
+    push("Electricity", s.electricityConnection);
+    push("Fencing", s.fencingAvailability);
+    push("Land Type", s.landClassification);
+    push("Irrigation", s.irrigationFacility);
+    push("Existing Crops", s.existingCrops);
+    push("Ownership", s.ownershipType);
+    push("Transaction", s.transactionType);
+  } else if (kind === "luxury-villa") {
+    push("Plot Area", s.plotArea ?? areaDisplay);
+    push("Built-up Area", s.builtUpArea);
+    push("Configuration", s.bhk ?? (input.bedrooms ? `${input.bedrooms} BHK` : undefined));
+    push("Furnishing", s.furnishingStatus);
+    push("Facing", s.facing);
+    push("Floors", s.totalFloors);
+    push("Bedrooms", input.bedrooms);
+    push("Bathrooms", input.bathrooms);
+    push("Parking", s.carParking);
+    push("Private Pool", s.swimmingPool);
+    push("Garden", s.privateGarden);
+    push("Terrace", s.terrace);
+    push("Status", s.propertyStatus);
+    push("Transaction", s.transactionType);
+  } else if (kind === "independent-house") {
+    push("Plot Area", s.plotArea);
+    push("Built-up Area", s.builtUpArea ?? areaDisplay);
+    push("Configuration", s.bhk ?? (input.bedrooms ? `${input.bedrooms} BHK` : undefined));
+    push("Bedrooms", input.bedrooms);
+    push("Bathrooms", input.bathrooms);
+    push("Floors", s.totalFloors);
+    push("Facing", s.facing);
+    push("Furnishing", s.furnishingStatus);
+    push("Parking", s.carParking);
+    push("Water Supply", s.waterSupply);
+    push("Terrace", s.terrace);
+    push("Ownership", s.ownershipType);
+    push("Status", s.propertyStatus);
+  } else {
+    push("Commercial Type", s.commercialType ?? input.type);
+    push("Built-up Area", s.builtUpArea ?? areaDisplay);
+    push("Carpet Area", s.carpetArea);
+    push("Floor", s.floorNumber);
+    push("Total Floors", s.totalFloors);
+    push("Frontage", s.frontage);
+    push("Road Width", s.roadWidth);
+    push("Washrooms", s.washrooms);
+    push("Parking", s.carParking);
+    push("Lift", s.liftAvailability);
+    push("Power Backup", s.powerBackup);
+    push("Suitable For", s.suitableBusinessTypes);
+    push("Status", s.propertyStatus);
+    push("Ownership", s.ownershipType);
+  }
+  return rows;
+}
+
+export function buildAdminHighlights(input: {
+  negotiable: boolean;
+  specs?: PropertySpecs;
+  amenities: readonly string[];
+}): string[] {
+  const s = input.specs ?? {};
+  const list: string[] = [];
+  const add = (val: string | undefined) => {
+    if (val && !list.includes(val)) list.push(val);
+  };
+  if (s.facing) add(`${s.facing} Facing Property`);
+  if (s.propertyStatus === "Ready to Move") add("Ready to Move");
+  if (s.cornerPlot === "Yes") add("Corner Plot");
+  if (s.gatedCommunity === "Yes") add("Gated Community");
+  if (s.roadWidth) add(`${s.roadWidth} Road Access`);
+  if (s.swimmingPool && s.swimmingPool !== "No") add("Private Swimming Pool");
+  if (s.borewellAvailability && !s.borewellAvailability.toLowerCase().includes("no")) add("Borewell Available");
+  if (s.carParking) add(`${s.carParking} Parking`);
+  if (s.approvalAuthority) add(`${s.approvalAuthority} Approved`);
+  if (input.negotiable) add("Negotiable Price");
+  for (const a of input.amenities) {
+    if (list.length >= 8) break;
+    add(a);
+  }
+  return list.slice(0, 8);
+}
+
+export const CATEGORY_SAMPLE_PRESETS: Record<
+  PropertyCategoryKind,
+  {
+    specs: PropertySpecs;
+    bedrooms?: string;
+    bathrooms?: string;
+    landmarks: NearbyLandmark[];
+  }
+> = {
+  "agricultural-land": {
+    specs: {
+      totalLandArea: "0.25 Acres",
+      areaInUnits: "10 Guntas (10,890 sq.ft)",
+      landClassification: "Orchard / Estate Land",
+      soilType: "Red Soil",
+      waterSource: "Borewell",
+      borewellAvailability: "Active Borewell",
+      electricityConnection: "3-Phase Available",
+      roadAccess: "Direct Tar Road",
+      roadWidth: "30 ft",
+      fencingAvailability: "Perimeter Stone Wall",
+      existingCrops: "Mature Mango Trees",
+      irrigationFacility: "Drip Irrigation Available",
+      ownershipType: "Clear Freehold Title",
+      transactionType: "Resale",
+    },
+    landmarks: [
+      { category: "Airport", name: "Kempegowda International Airport", distance: "18 km" },
+      { category: "Highway", name: "Hennur-Bagalur Main Road", distance: "450 m" },
+    ],
+  },
+  "residential-plot": {
+    specs: {
+      plotArea: "2,400 sq.ft",
+      plotLength: "60 ft",
+      plotWidth: "40 ft",
+      facing: "East",
+      roadWidth: "30 ft",
+      cornerPlot: "Yes",
+      boundaryWall: "Available",
+      gatedCommunity: "Yes",
+      ownershipType: "Freehold",
+      approvalAuthority: "BDA",
+      transactionType: "Resale",
+      waterSupply: "Available",
+      electricityAvailability: "Available",
+      possessionStatus: "Immediate",
+    },
+    landmarks: [
+      { category: "Metro Station", name: "Metro Corridor", distance: "2.5 km" },
+      { category: "School", name: "International School", distance: "1.2 km" },
+    ],
+  },
+  apartment: {
+    bedrooms: "3",
+    bathrooms: "2",
+    specs: {
+      bhk: "3 BHK",
+      superBuiltUpArea: "1,650 sq.ft",
+      carpetArea: "1,320 sq.ft",
+      propertyStatus: "Ready to Move",
+      floorNumber: "5",
+      totalFloors: "10",
+      transactionType: "Resale",
+      furnishingStatus: "Semi-Furnished",
+      facing: "East",
+      balconies: "2",
+      carParking: "2 Covered",
+      liftAvailability: "Available",
+      ownershipType: "Freehold",
+    },
+    landmarks: [
+      { category: "Metro Station", name: "Nearest Metro Station", distance: "1.1 km" },
+      { category: "Hospital", name: "Multi-Specialty Hospital", distance: "2.2 km" },
+    ],
+  },
+  "luxury-villa": {
+    bedrooms: "4",
+    bathrooms: "5",
+    specs: {
+      bhk: "4 BHK",
+      plotArea: "4,500 sq.ft",
+      builtUpArea: "3,800 sq.ft",
+      totalFloors: "G+1",
+      facing: "North",
+      furnishingStatus: "Fully Furnished",
+      carParking: "3 Cars",
+      privateGarden: "Available",
+      swimmingPool: "Available",
+      gatedCommunity: "Yes",
+      propertyStatus: "Ready to Move",
+      transactionType: "Resale",
+    },
+    landmarks: [
+      { category: "School", name: "International School", distance: "1.5 km" },
+      { category: "Shopping Centre", name: "Mall & High Street", distance: "3.0 km" },
+    ],
+  },
+  "independent-house": {
+    bedrooms: "4",
+    bathrooms: "4",
+    specs: {
+      plotArea: "2,400 sq.ft",
+      builtUpArea: "3,600 sq.ft",
+      bhk: "4 BHK",
+      totalFloors: "G+1",
+      facing: "East",
+      furnishingStatus: "Semi-Furnished",
+      carParking: "2 Covered Cars",
+      waterSupply: "Cauvery & Borewell",
+      terrace: "Available",
+      ownershipType: "Freehold",
+      transactionType: "Resale",
+      propertyStatus: "Ready to Move",
+    },
+    landmarks: [
+      { category: "Metro Station", name: "Metro Station", distance: "1.2 km" },
+      { category: "Hospital", name: "Specialty Hospital", distance: "1.8 km" },
+    ],
+  },
+  commercial: {
+    specs: {
+      commercialType: "Boutique Office Building",
+      builtUpArea: "24,000 sq.ft",
+      carpetArea: "19,500 sq.ft",
+      totalFloors: "6",
+      frontage: "80 ft Main Road",
+      roadWidth: "100 ft",
+      washrooms: "12",
+      carParking: "2 Basement Levels",
+      liftAvailability: "Available",
+      powerBackup: "100% DG Backup",
+      furnishingStatus: "Warm Shell",
+      suitableBusinessTypes: "Corporate HQ, IT Office, Flagship Retail",
+      propertyStatus: "Ready to Move",
+      ownershipType: "Freehold",
+      transactionType: "Resale",
+    },
+    landmarks: [
+      { category: "Highway", name: "Main Arterial Road", distance: "100 m" },
+      { category: "Bus Stop", name: "Transit Hub", distance: "450 m" },
+    ],
+  },
+};

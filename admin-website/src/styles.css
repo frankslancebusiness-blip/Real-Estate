@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-sand: var(--sand);
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-num: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --shadow-elegant: 0 30px 60px -30px color-mix(in oklab, var(--ink) 45%, transparent);
+}
+
+:root {
+  color-scheme: light;
+  accent-color: var(--gold-deep);
+  --background: oklch(0.9533 0.0143 84.58);
+  --foreground: oklch(0.3211 0 0);
+  --card: oklch(0.9768 0.0086 84.57);
+  --card-foreground: oklch(0.3211 0 0);
+  --muted: oklch(0.915 0.0219 83.26);
+  --muted-foreground: oklch(0.4699 0.0193 262.67);
+  --border: oklch(0.8599 0.0222 83.26);
+  --input: oklch(0.6214 0.0159 84.59);
+  --ring: oklch(0.592 0.0971 82.79);
+  --destructive: oklch(0.52 0.19 27);
+  --destructive-foreground: oklch(0.9768 0.0086 84.57);
+  --gold: oklch(0.7267 0.0994 83.02);
+  --gold-deep: oklch(0.5051 0.0885 81.68);
+  --ink: oklch(0.2582 0.0471 256.62);
+  --ink-soft: oklch(0.3599 0.055 250.48);
+  --ink-foreground: oklch(0.9533 0.0143 84.58);
+  --ink-muted: oklch(0.816 0.0261 255.58);
+  --sand: oklch(0.915 0.0219 83.26);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1.04rem;
+    font-weight: 500;
+    font-variant-numeric: lining-nums tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-variant-numeric: lining-nums;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+@utility font-num {
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.02em;
+}

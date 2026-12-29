@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mail">
+  <circle cx="32" cy="32" r="32" fill="#FFFFFF" />
+  <g transform="translate(12 17)">
+    <path fill="#4285F4" d="M2.7 30H9V14.7L0 8v19.3C0 28.8 1.2 30 2.7 30Z" />
+    <path fill="#34A853" d="M31 30h6.3c1.5 0 2.7-1.2 2.7-2.7V8l-9 6.7V30Z" />
+    <path
+      fill="#FBBC04"
+      d="M31 3.7v11L40 8V4.4c0-3.3-3.8-5.2-6.5-3.2L31 3.7Z"
+    />
+    <path fill="#EA4335" d="M9 14.7v-11l11 8.2 11-8.2v11L20 22.9 9 14.7Z" />
+    <path
+      fill="#C5221F"
+      d="M0 4.4V8l9 6.7v-11L6.5 1.2C3.8-.8 0 1.1 0 4.4Z"
+    />
+  </g>
+</svg>

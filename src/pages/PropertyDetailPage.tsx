@@ -184,12 +184,12 @@ export function PropertyDetailPage() {
         </div>
       </section>
 
-      <section className="border-t border-ice-deep bg-ice py-20 sm:py-24">
+      <section className="bg-ink-soft py-20 text-ink-foreground sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <SectionHeading eyebrow="More to explore" title="Similar Properties" />
+          <SectionHeading tone="dark" eyebrow="More to explore" title="Similar Properties" />
           <ul className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {others.map((p) => (
-              <li key={p.slug}>
+              <li key={p.slug} className="text-card-foreground">
                 <PropertyCard property={p} />
               </li>
             ))}

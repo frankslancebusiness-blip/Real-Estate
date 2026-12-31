@@ -30,7 +30,7 @@ export function HomePage() {
     <>
       <Hero />
 
-      <section className="border-b border-ice-deep bg-ice py-24 sm:py-32">
+      <section className="bg-background py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
@@ -61,11 +61,11 @@ export function HomePage() {
         </div>
       </section>
 
-      <BuyOrSell />
-
       <HomeLoanSection />
 
-      <section className="border-t border-ice-deep py-24 sm:py-32">
+      <BuyOrSell />
+
+      <section className="bg-background py-24 sm:py-32">
         <AboutSplit
           eyebrow={`About ${site.name}`}
           title="Property advice built on trust, not on listings"
@@ -86,7 +86,7 @@ export function HomePage() {
         </AboutSplit>
       </section>
 
-      <section className="bg-ink py-16 text-ink-foreground sm:py-20">
+      <section className="bg-ink-soft py-16 text-ink-foreground sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <StatsBand />
         </div>

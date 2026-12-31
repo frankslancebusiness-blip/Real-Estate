@@ -24,30 +24,30 @@ export function EnquirySection({
   form,
 }: Props) {
   return (
-    <section id="enquire" className="border-t border-ice-deep bg-ice py-24 sm:py-32">
+    <section id="enquire" className="border-t border-border bg-background py-24 sm:py-32">
       <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div>
           <SectionHeading eyebrow={eyebrow} title={title} intro={intro} />
           <Reveal delay={0.15}>
             <ul className="mt-12 space-y-6 text-sm">
               <li className="flex gap-4">
-                <Phone className="mt-0.5 size-5 shrink-0 text-ink-soft" strokeWidth={1.6} />
+                <Phone className="mt-0.5 size-5 shrink-0 text-gold-deep" strokeWidth={1.5} />
                 <ProtectedPhone />
               </li>
               <li className="flex gap-4">
-                <Mail className="mt-0.5 size-5 shrink-0 text-ink-soft" strokeWidth={1.6} />
-                <a href={`mailto:${site.email}`} className="break-all hover:text-ink-soft">
+                <Mail className="mt-0.5 size-5 shrink-0 text-gold-deep" strokeWidth={1.5} />
+                <a href={`mailto:${site.email}`} className="break-all hover:text-gold-deep">
                   {site.email}
                 </a>
               </li>
               <li className="flex gap-4">
-                <MapPin className="mt-0.5 size-5 shrink-0 text-ink-soft" strokeWidth={1.6} />
+                <MapPin className="mt-0.5 size-5 shrink-0 text-gold-deep" strokeWidth={1.5} />
                 <span>
                   {site.addressLines[0]}, {site.addressLines[1]}
                 </span>
               </li>
               <li className="flex gap-4">
-                <Clock className="mt-0.5 size-5 shrink-0 text-ink-soft" strokeWidth={1.6} />
+                <Clock className="mt-0.5 size-5 shrink-0 text-gold-deep" strokeWidth={1.5} />
                 <span>{site.hours}</span>
               </li>
             </ul>

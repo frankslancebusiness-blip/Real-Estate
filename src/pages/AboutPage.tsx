@@ -93,8 +93,8 @@ export function AboutPage() {
           <ul className="mt-16 grid gap-10 md:grid-cols-3">
             {philosophy.map((item, i) => (
               <li key={item.title}>
-                <Reveal delay={i * 0.1} className="border-t-2 border-ink-soft pt-8">
-                  <p className="font-num text-2xl text-ink-soft">0{i + 1}</p>
+                <Reveal delay={i * 0.1} className="border-t border-gold-deep pt-8">
+                  <p className="font-num text-2xl text-gold-deep">0{i + 1}</p>
                   <h3 className="mt-4 text-3xl leading-tight">{item.title}</h3>
                   <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
                 </Reveal>
@@ -104,14 +104,14 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-ice-deep bg-ice py-24 sm:py-32">
+      <section className="bg-sand/60 py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHeading eyebrow="Professional guidance" title="How we guide you, step by step" />
-          <ol className="mt-16 grid gap-px overflow-hidden border border-ice-deep bg-ice-deep sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-16 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
-              <li key={step.title} className="border-t-3 border-t-ink-soft bg-card">
+              <li key={step.title} className="bg-card">
                 <Reveal delay={i * 0.08} className="h-full p-8">
-                  <p className="eyebrow text-ink-soft">Step {i + 1}</p>
+                  <p className="eyebrow text-gold-deep">Step {i + 1}</p>
                   <h3 className="mt-5 text-2xl leading-tight">{step.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
                 </Reveal>

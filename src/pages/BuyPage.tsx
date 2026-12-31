@@ -26,12 +26,12 @@ export function BuyPage() {
         intro="A few details are enough to start. Prefer to talk? Call or message us directly."
         defaults={{ interest: "Buying" }}
       />
-      <section className="bg-ink py-20 text-ink-foreground">
+      <section className="bg-ink-soft py-20 text-ink-foreground">
         <div className="mx-auto flex max-w-7xl flex-col items-start gap-6 px-5 sm:px-8 md:flex-row md:items-center md:justify-between">
           <h2 className="text-3xl sm:text-4xl">Would you rather browse first?</h2>
           <Link
             to="/properties"
-            className="eyebrow inline-flex items-center gap-3 border-b border-blue-light pb-2 text-blue-light transition-colors hover:border-gold hover:text-gold"
+            className="eyebrow inline-flex items-center gap-3 border-b border-gold pb-2 text-gold transition-colors hover:border-ink-foreground hover:text-ink-foreground"
           >
             See our properties <ArrowRight className="size-4" />
           </Link>

@@ -31,7 +31,7 @@ export function HomeLoanSection() {
           </ul>
 
           <div className="mt-10">
-            <Button asChild variant="ink" size="xl">
+            <Button asChild variant="gold" size="xl">
               <Link to="/home-loan">
                 Home Loan <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
@@ -42,29 +42,29 @@ export function HomeLoanSection() {
         <Reveal delay={0.1}>
           <Link
             to="/home-loan"
-            className="group block border border-blue-light/30 bg-ink p-8 text-ink-foreground shadow-elegant transition-transform duration-500 hover:-translate-y-1 sm:p-12"
+            className="group block border border-border bg-ink p-8 text-ink-foreground shadow-elegant transition-transform duration-500 hover:-translate-y-1 sm:p-12"
           >
-            <p className="eyebrow text-[0.62rem] text-blue-light">EMI &amp; Loan Application</p>
+            <p className="eyebrow text-[0.62rem] text-gold">EMI &amp; Loan Application</p>
             <h3 className="mt-4 text-3xl leading-tight sm:text-4xl">
               Open our dedicated Home Loan Calculator &amp; Enquiry Desk
             </h3>
-            <div className="mt-8 grid gap-4 border-t border-blue-light/20 pt-8 sm:grid-cols-2">
-              <div className="border border-blue-light/25 bg-ink-soft p-5">
-                <Calculator className="size-6 text-blue-light" strokeWidth={1.35} aria-hidden="true" />
+            <div className="mt-8 grid gap-4 border-t border-ink-foreground/15 pt-8 sm:grid-cols-2">
+              <div className="border border-ink-foreground/15 bg-ink-soft p-5">
+                <Calculator className="size-6 text-gold" strokeWidth={1.35} aria-hidden="true" />
                 <p className="mt-4 font-display text-2xl">EMI Calculator</p>
                 <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
                   Adjust down payment, bank rate and tenure from 5 to 30 years.
                 </p>
               </div>
-              <div className="border border-blue-light/25 bg-ink-soft p-5">
-                <FileCheck2 className="size-6 text-blue-light" strokeWidth={1.35} aria-hidden="true" />
+              <div className="border border-ink-foreground/15 bg-ink-soft p-5">
+                <FileCheck2 className="size-6 text-gold" strokeWidth={1.35} aria-hidden="true" />
                 <p className="mt-4 font-display text-2xl">Loan Enquiry</p>
                 <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
                   Apply for home loan assistance and pre-approval in one step.
                 </p>
               </div>
             </div>
-            <span className="eyebrow mt-8 inline-flex items-center gap-3 border-b border-blue-light pb-2 text-[0.65rem] text-blue-light transition-colors group-hover:border-gold group-hover:text-gold">
+            <span className="eyebrow mt-8 inline-flex items-center gap-3 border-b border-gold pb-2 text-[0.65rem] text-gold transition-colors group-hover:text-ink-foreground">
               Open Home Loan Page <ArrowRight className="size-4" aria-hidden="true" />
             </span>
           </Link>

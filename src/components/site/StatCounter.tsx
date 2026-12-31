@@ -29,13 +29,13 @@ export function StatCounter({ value, suffix = "", prefix = "", label }: Props) {
   }, [inView, value]);
 
   return (
-    <div ref={wrapRef} className="border-l-2 border-blue-light/55 pl-6">
+    <div ref={wrapRef} className="border-l border-gold/45 pl-6">
       <p className="font-num text-4xl leading-none font-extrabold sm:text-5xl">
         {prefix}
         <span ref={numberRef}>{value.toLocaleString("en-IN")}</span>
         {suffix}
       </p>
-      <p className="eyebrow mt-4 text-[0.68rem] text-blue-light">{label}</p>
+      <p className="eyebrow mt-4 text-[0.68rem] text-ink-muted">{label}</p>
     </div>
   );
 }

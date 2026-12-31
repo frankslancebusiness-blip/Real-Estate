@@ -75,7 +75,7 @@ export function HomeLoanPage() {
         image={houseImg}
       />
 
-      <section className="border-b border-ice-deep bg-ice py-20 sm:py-28">
+      <section className="bg-background py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
@@ -92,7 +92,7 @@ export function HomeLoanPage() {
 
           <Reveal
             delay={0.08}
-            className="mt-10 border border-ice-deep border-t-4 border-t-ink bg-card p-5 shadow-elegant sm:p-6"
+            className="mt-10 border border-border bg-card p-5 shadow-elegant sm:p-6"
           >
             <div className="grid items-center gap-6 lg:grid-cols-[1.15fr_0.85fr]">
               <div>
@@ -217,13 +217,13 @@ export function HomeLoanPage() {
                       className={`cursor-pointer border px-3.5 py-2.5 text-left transition-colors ${
                         selected
                           ? "border-ink bg-ink text-ink-foreground"
-                          : "border-ice-deep bg-ice/60 text-ink hover:border-ink"
+                          : "border-border bg-background text-foreground hover:border-gold-deep"
                       }`}
                     >
                       <span className="block truncate text-xs font-bold">{p.title}</span>
                       <span
                         className={`font-num mt-0.5 block text-[0.7rem] font-semibold ${
-                          selected ? "text-blue-light" : "text-ink-soft"
+                          selected ? "text-gold" : "text-muted-foreground"
                         }`}
                       >
                         {p.price} · {p.type}
@@ -246,7 +246,7 @@ export function HomeLoanPage() {
         </div>
       </section>
 
-      <section id="apply" className="bg-ink py-20 text-ink-foreground sm:py-28">
+      <section id="apply" className="bg-ink-soft py-20 text-ink-foreground sm:py-28">
         <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
             <SectionHeading
@@ -259,25 +259,25 @@ export function HomeLoanPage() {
             <ul className="mt-8 space-y-3 text-sm text-ink-foreground">
               {loanHighlights.map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <Check className="mt-0.5 size-4 shrink-0 text-blue-light" aria-hidden="true" />
+                  <Check className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
 
-            <ul className="mt-10 space-y-4 border-t border-blue-light/20 pt-8 text-sm">
+            <ul className="mt-10 space-y-4 border-t border-ink-foreground/15 pt-8 text-sm">
               <li className="flex gap-3">
-                <Phone className="mt-0.5 size-4 shrink-0 text-blue-light" aria-hidden="true" />
+                <Phone className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
                 <ProtectedPhone tone="dark" />
               </li>
               <li className="flex gap-3">
-                <Mail className="mt-0.5 size-4 shrink-0 text-blue-light" aria-hidden="true" />
+                <Mail className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
                 <a href={`mailto:${site.email}`} className="break-all text-ink-muted hover:text-gold">
                   {site.email}
                 </a>
               </li>
               <li className="flex gap-3">
-                <Clock className="mt-0.5 size-4 shrink-0 text-blue-light" aria-hidden="true" />
+                <Clock className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
                 <span className="text-ink-muted">{site.hours}</span>
               </li>
             </ul>

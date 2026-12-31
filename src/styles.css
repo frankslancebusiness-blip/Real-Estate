@@ -88,10 +88,10 @@
 
 :root {
   color-scheme: light;
-  accent-color: var(--ink-soft);
-  scrollbar-color: var(--ink-soft) var(--ice);
+  accent-color: var(--gold-deep);
+  scrollbar-color: var(--ink-soft) var(--sand);
   --radius: 0.125rem;
-  /* Midnight Navy (#14243A), Royal Blue (#263F59), Light Blue (--ice / --blue-light), Imperial Gold (#C5A15A), Warm Ivory (#F4EFE5) */
+  /* Midnight Navy (#14243A), Lighter Royal Navy (#284566), Imperial Gold (#C5A15A), Warm Ivory (#F4EFE5), Charcoal (#333333) */
   --background: oklch(0.9533 0.0143 84.58);
   --foreground: oklch(0.3211 0 0);
   --card: oklch(0.9768 0.0086 84.57);
@@ -114,12 +114,12 @@
   --gold: oklch(0.7267 0.0994 83.02);
   --gold-deep: oklch(0.5051 0.0885 81.68);
   --ink: oklch(0.2582 0.0471 256.62);
-  --ink-soft: oklch(0.3599 0.055 250.48);
+  --ink-soft: oklch(0.385 0.062 249);
   --ink-foreground: oklch(0.9533 0.0143 84.58);
   --ink-muted: oklch(0.816 0.0261 255.58);
   --sand: oklch(0.915 0.0219 83.26);
-  --ice: oklch(0.938 0.028 242);
-  --ice-deep: oklch(0.882 0.045 242);
+  --ice: oklch(0.9533 0.0143 84.58);
+  --ice-deep: oklch(0.8599 0.0222 83.26);
   --blue-light: oklch(0.765 0.088 242);
   --chart-1: oklch(0.7267 0.0994 83.02);
   --chart-2: oklch(0.3599 0.055 250.48);

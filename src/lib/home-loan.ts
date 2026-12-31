@@ -8,6 +8,8 @@ export const employmentTypeOptions = [
   "NRI",
 ] as const;
 
+export const loanTypeOptions = ["Bank Loan", "Pvt Loan"] as const;
+
 export const homeLoanApplicationSchema = z.object({
   fullName: z.string().trim().min(2, "Please enter your full name.").max(100),
   phone: z
@@ -18,6 +20,7 @@ export const homeLoanApplicationSchema = z.object({
     .refine(isValidPhone, "Enter a valid phone number with 10 to 15 digits."),
   email: z.string().trim().email("Enter a valid email address.").max(200),
   employmentType: z.enum(employmentTypeOptions),
+  loanType: z.enum(loanTypeOptions).default("Bank Loan"),
   propertyReference: z.string().trim().min(2, "Please specify a property or budget.").max(140),
   loanAmountCr: z.coerce
     .number()

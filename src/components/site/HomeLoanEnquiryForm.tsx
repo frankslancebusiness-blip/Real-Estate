@@ -5,7 +5,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { submitHomeLoanApi } from "@/lib/api";
-import { employmentTypeOptions, homeLoanApplicationSchema } from "@/lib/home-loan";
+import {
+  employmentTypeOptions,
+  homeLoanApplicationSchema,
+  loanTypeOptions,
+} from "@/lib/home-loan";
 import type { Property } from "@/lib/properties";
 import { WhatsAppButton } from "./WhatsAppButton";
 
@@ -32,6 +36,7 @@ export function HomeLoanEnquiryForm({
   const [email, setEmail] = useState("");
   const [employmentType, setEmploymentType] =
     useState<(typeof employmentTypeOptions)[number]>("Salaried");
+  const [loanType, setLoanType] = useState<(typeof loanTypeOptions)[number]>("Bank Loan");
   const [propertyReference, setPropertyReference] = useState(defaultPropertyLabel ?? firstLabel);
   const [loanAmountCr, setLoanAmountCr] = useState(String(defaultLoanCr ?? 2));
   const [tenureYears, setTenureYears] = useState("20");
@@ -55,6 +60,7 @@ export function HomeLoanEnquiryForm({
   const phoneId = useId();
   const emailId = useId();
   const empId = useId();
+  const loanTypeId = useId();
   const propId = useId();
   const amountId = useId();
   const tenureId = useId();
@@ -69,6 +75,7 @@ export function HomeLoanEnquiryForm({
       phone,
       email,
       employmentType,
+      loanType,
       propertyReference,
       loanAmountCr: Number(loanAmountCr),
       tenureYears: Number(tenureYears),
@@ -198,27 +205,50 @@ export function HomeLoanEnquiryForm({
           </div>
         </div>
 
-        <div>
-          <Label htmlFor={propId} className="eyebrow text-[0.65rem] text-foreground">
-            Property / land for loan *
-          </Label>
-          <select
-            id={propId}
-            name="propertyReference"
-            value={propertyReference}
-            onChange={(e) => setPropertyReference(e.target.value)}
-            className={selectClass}
-          >
-            {properties.map((p) => {
-              const label = `${p.title} — ${p.location} (${p.price})`;
-              return (
-                <option key={p.slug} value={label}>
-                  {label}
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <Label htmlFor={propId} className="eyebrow text-[0.65rem] text-foreground">
+              Property / land for loan *
+            </Label>
+            <select
+              id={propId}
+              name="propertyReference"
+              value={propertyReference}
+              onChange={(e) => setPropertyReference(e.target.value)}
+              className={selectClass}
+            >
+              {properties.map((p) => {
+                const label = `${p.title} — ${p.location} (${p.price})`;
+                return (
+                  <option key={p.slug} value={label}>
+                    {label}
+                  </option>
+                );
+              })}
+              <option value="Custom Property / Land Budget">Custom Property / Land Budget</option>
+            </select>
+          </div>
+          <div>
+            <Label htmlFor={loanTypeId} className="eyebrow text-[0.65rem] text-foreground">
+              Loan type (Bank / Pvt) *
+            </Label>
+            <select
+              id={loanTypeId}
+              name="loanType"
+              value={loanType}
+              onChange={(e) => {
+                const match = loanTypeOptions.find((opt) => opt === e.target.value);
+                if (match) setLoanType(match);
+              }}
+              className={selectClass}
+            >
+              {loanTypeOptions.map((opt) => (
+                <option key={opt} value={opt}>
+                  {opt}
                 </option>
-              );
-            })}
-            <option value="Custom Property / Land Budget">Custom Property / Land Budget</option>
-          </select>
+              ))}
+            </select>
+          </div>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">

@@ -28,11 +28,25 @@ describe("home loan calculator", () => {
       phone: "+91 98450 11223",
       email: "karthik@example.com",
       employmentType: "Salaried",
+      loanType: "Bank Loan",
       propertyReference: "Orchid Heights — Indiranagar, Bengaluru (₹4.2 Cr)",
       loanAmountCr: 3.2,
       tenureYears: 20,
       message: "Looking for HDFC or SBI pre-approval.",
     });
     expect(valid.success).toBe(true);
+
+    const pvtLoanValid = homeLoanApplicationSchema.safeParse({
+      fullName: "Karthik Nair",
+      phone: "+91 98450 11223",
+      email: "karthik@example.com",
+      employmentType: "Business Owner",
+      loanType: "Pvt Loan",
+      propertyReference: "Custom Property / Land Budget",
+      loanAmountCr: 2,
+      tenureYears: 10,
+      message: "",
+    });
+    expect(pvtLoanValid.success).toBe(true);
   });
 });

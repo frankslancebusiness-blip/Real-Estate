@@ -90,12 +90,30 @@ export function HomeLoanPage() {
             </Button>
           </div>
 
-          <div className="mt-12 grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
-            <Reveal delay={0.08} className="min-w-0 border border-border bg-card p-6 shadow-elegant sm:p-8">
+          <Reveal
+            delay={0.08}
+            className="mt-10 border border-border bg-card p-5 shadow-elegant sm:p-6"
+          >
+            <div className="grid items-center gap-6 lg:grid-cols-[1.15fr_0.85fr]">
               <div>
-                <Label htmlFor={selectId} className="eyebrow text-[0.62rem] text-gold-deep">
-                  Which property is this loan for?
-                </Label>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Label htmlFor={selectId} className="eyebrow text-[0.62rem] text-gold-deep">
+                    Which property is this loan for?
+                  </Label>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedKey(
+                        useCustom
+                          ? (publicProperties[0]?.slug ?? CUSTOM_BUDGET_KEY)
+                          : CUSTOM_BUDGET_KEY,
+                      )
+                    }
+                    className="cursor-pointer text-xs font-bold text-gold-deep underline underline-offset-4 hover:text-ink"
+                  >
+                    {useCustom ? "Choose from listed properties" : "Or enter custom budget"}
+                  </button>
+                </div>
                 <select
                   id={selectId}
                   value={selectedKey}
@@ -112,37 +130,36 @@ export function HomeLoanPage() {
               </div>
 
               {useCustom ? (
-                <div className="mt-6 space-y-4 border-t border-border pt-6">
-                  <div>
-                    <Label htmlFor={budgetId} className="eyebrow text-[0.62rem] text-foreground">
-                      Custom property amount (₹ Crores)
-                    </Label>
-                    <Input
-                      id={budgetId}
-                      type="number"
-                      min={0.25}
-                      max={100}
-                      step={0.25}
-                      value={customCrores}
-                      onChange={(e) => {
-                        const next = Number(e.target.value);
-                        if (Number.isFinite(next) && next > 0) setCustomCrores(next);
-                      }}
-                      className="font-num mt-2 h-12 rounded-none border-input bg-background px-4 text-sm shadow-none"
-                    />
-                  </div>
-                  <div>
-                    <p className="eyebrow text-[0.6rem] text-muted-foreground">Quick budget presets</p>
-                    <div className="mt-2 grid grid-cols-4 gap-2">
+                <div className="space-y-3 border border-border bg-background p-4">
+                  <div className="flex flex-wrap items-end gap-3">
+                    <div className="min-w-36 flex-1">
+                      <Label htmlFor={budgetId} className="eyebrow text-[0.6rem] text-foreground">
+                        Custom amount (₹ Crores)
+                      </Label>
+                      <Input
+                        id={budgetId}
+                        type="number"
+                        min={0.25}
+                        max={100}
+                        step={0.25}
+                        value={customCrores}
+                        onChange={(e) => {
+                          const next = Number(e.target.value);
+                          if (Number.isFinite(next) && next > 0) setCustomCrores(next);
+                        }}
+                        className="font-num mt-1.5 h-10 rounded-none border-input bg-card px-3 text-sm shadow-none"
+                      />
+                    </div>
+                    <div className="grid grid-cols-4 gap-1.5">
                       {CUSTOM_BUDGET_PRESETS.map((cr) => (
                         <button
                           key={cr}
                           type="button"
                           onClick={() => setCustomCrores(cr)}
-                          className={`font-num cursor-pointer border py-2 text-xs font-semibold transition-colors ${
+                          className={`font-num cursor-pointer border px-2.5 py-2 text-xs font-semibold transition-colors ${
                             customCrores === cr
                               ? "border-ink bg-ink text-ink-foreground"
-                              : "border-border bg-background text-foreground hover:border-gold-deep"
+                              : "border-border bg-card text-foreground hover:border-gold-deep"
                           }`}
                         >
                           ₹{cr} Cr
@@ -152,25 +169,25 @@ export function HomeLoanPage() {
                   </div>
                 </div>
               ) : activeProperty ? (
-                <div className="mt-6 flex flex-col gap-4 border border-border bg-background p-4 sm:flex-row sm:items-center">
+                <div className="flex items-center gap-4 border border-border bg-background p-3.5">
                   <img
                     src={activeProperty.image}
                     alt={activeProperty.title}
-                    width={160}
-                    height={120}
-                    className="h-24 w-full shrink-0 object-cover sm:w-28"
+                    width={112}
+                    height={84}
+                    className="h-20 w-24 shrink-0 object-cover"
                   />
                   <div className="min-w-0 flex-1">
                     <p className="eyebrow text-[0.58rem] text-gold-deep">{activeProperty.type}</p>
-                    <h3 className="mt-1 truncate text-xl leading-tight font-bold text-ink">
+                    <h3 className="mt-0.5 truncate text-lg leading-tight font-bold text-ink">
                       {activeProperty.title}
                     </h3>
-                    <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <MapPin className="size-3.5 shrink-0 text-gold-deep" aria-hidden="true" />
+                    <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
+                      <MapPin className="size-3 shrink-0 text-gold-deep" aria-hidden="true" />
                       <span className="truncate">{activeProperty.location}</span>
                     </p>
-                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-num text-base font-bold text-ink">
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-num text-sm font-bold text-ink">
                         {activeProperty.price} · {activeProperty.areaSqFt.toLocaleString("en-IN")} sq ft
                       </span>
                       <Link
@@ -183,60 +200,49 @@ export function HomeLoanPage() {
                   </div>
                 </div>
               ) : null}
+            </div>
 
-              <div className="mt-6 border-t border-border pt-6">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="eyebrow text-[0.6rem] text-muted-foreground">
-                    Quick switch featured properties
-                  </p>
-                  {!useCustom ? (
+            <div className="mt-5 border-t border-border pt-4">
+              <p className="eyebrow text-[0.58rem] text-muted-foreground">
+                Quick switch featured properties
+              </p>
+              <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+                {publicProperties.slice(0, 4).map((p) => {
+                  const selected = !useCustom && activeProperty?.slug === p.slug;
+                  return (
                     <button
+                      key={p.slug}
                       type="button"
-                      onClick={() => setSelectedKey(CUSTOM_BUDGET_KEY)}
-                      className="cursor-pointer text-xs font-bold text-gold-deep underline underline-offset-4 hover:text-ink"
+                      onClick={() => setSelectedKey(p.slug)}
+                      className={`cursor-pointer border px-3.5 py-2.5 text-left transition-colors ${
+                        selected
+                          ? "border-ink bg-ink text-ink-foreground"
+                          : "border-border bg-background text-foreground hover:border-gold-deep"
+                      }`}
                     >
-                      Use custom amount
-                    </button>
-                  ) : null}
-                </div>
-                <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                  {publicProperties.slice(0, 4).map((p) => {
-                    const selected = !useCustom && activeProperty?.slug === p.slug;
-                    return (
-                      <button
-                        key={p.slug}
-                        type="button"
-                        onClick={() => setSelectedKey(p.slug)}
-                        className={`cursor-pointer border px-3.5 py-2.5 text-left transition-colors ${
-                          selected
-                            ? "border-ink bg-ink text-ink-foreground"
-                            : "border-border bg-background text-foreground hover:border-gold-deep"
+                      <span className="block truncate text-xs font-bold">{p.title}</span>
+                      <span
+                        className={`font-num mt-0.5 block text-[0.7rem] font-semibold ${
+                          selected ? "text-gold" : "text-muted-foreground"
                         }`}
                       >
-                        <span className="block truncate text-xs font-bold">{p.title}</span>
-                        <span
-                          className={`font-num mt-0.5 block text-[0.7rem] font-semibold ${
-                            selected ? "text-gold" : "text-muted-foreground"
-                          }`}
-                        >
-                          {p.price} · {p.type}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+                        {p.price} · {p.type}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
-            </Reveal>
+            </div>
+          </Reveal>
 
-            <Reveal delay={0.12} className="min-w-0">
-              <LoanCalculator
-                price={activePrice}
-                propertyName={useCustom ? "Custom Property / Land Budget" : activeProperty?.title}
-                propertyLocation={useCustom ? undefined : activeProperty?.location}
-                showHeading={false}
-              />
-            </Reveal>
-          </div>
+          <Reveal delay={0.12} className="mt-6">
+            <LoanCalculator
+              price={activePrice}
+              propertyName={useCustom ? "Custom Property / Land Budget" : activeProperty?.title}
+              propertyLocation={useCustom ? undefined : activeProperty?.location}
+              showHeading={false}
+            />
+          </Reveal>
         </div>
       </section>
 

@@ -155,9 +155,9 @@ export function PropertyExplorer({
           <aside
             id={panelId}
             aria-label="Property filters"
-            className="self-start border border-border bg-card p-6 shadow-elegant lg:sticky lg:top-28"
+            className="flex max-h-[min(34rem,72vh)] flex-col self-start overflow-hidden border border-border bg-card shadow-elegant lg:sticky lg:top-28 lg:max-h-[min(36rem,calc(100vh-8.5rem))]"
           >
-            <div className="flex items-center justify-between border-b border-border pb-4">
+            <div className="flex shrink-0 items-center justify-between border-b border-border px-6 py-5">
               <h3 className="text-2xl">Filter properties</h3>
               <button
                 type="button"
@@ -169,7 +169,8 @@ export function PropertyExplorer({
               </button>
             </div>
 
-            <div className="mt-6">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-6 [scrollbar-color:var(--gold-deep)_transparent] [scrollbar-gutter:stable] [scrollbar-width:thin]">
+              <div>
               <p className="eyebrow text-[0.62rem] text-gold-deep">Amount (Min to Max)</p>
               <p className="font-num mt-2 text-2xl">
                 ₹{minAmount} Cr — ₹{maxAmount} Cr
@@ -320,6 +321,7 @@ export function PropertyExplorer({
                   </button>
                 ))}
               </div>
+            </div>
             </div>
           </aside>
         ) : null}

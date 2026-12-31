@@ -19,6 +19,9 @@
   --color-ink-foreground: var(--ink-foreground);
   --color-ink-muted: var(--ink-muted);
   --color-sand: var(--sand);
+  --color-ice: var(--ice);
+  --color-ice-deep: var(--ice-deep);
+  --color-blue-light: var(--blue-light);
   --font-display: "Cormorant Garamond", "Times New Roman", serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-num: "Manrope", ui-sans-serif, system-ui, sans-serif;
@@ -46,6 +49,9 @@
   --ink-foreground: oklch(0.9533 0.0143 84.58);
   --ink-muted: oklch(0.816 0.0261 255.58);
   --sand: oklch(0.915 0.0219 83.26);
+  --ice: oklch(0.938 0.028 242);
+  --ice-deep: oklch(0.882 0.045 242);
+  --blue-light: oklch(0.765 0.088 242);
 }
 
 @layer base {

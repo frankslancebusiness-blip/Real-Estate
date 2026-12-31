@@ -90,10 +90,12 @@ export function PropertySpecsCard({ property }: { property: Property }) {
             <h2 id="property-specs-heading" className="text-3xl sm:text-4xl">
               Property Specifications
             </h2>
-            <span className="eyebrow text-[0.68rem] text-gold-deep">{property.type}</span>
+            <span className="eyebrow border border-ice-deep bg-ice px-3 py-1 text-[0.68rem] text-ink-soft">
+              {property.type}
+            </span>
           </div>
 
-          <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden border border-border bg-border sm:grid-cols-3">
+          <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden border border-ice-deep border-t-3 border-t-ink bg-ice-deep sm:grid-cols-3">
             {specRows.map((item) => (
               <div key={item.label} className="bg-card px-5 py-4">
                 <dt className="eyebrow text-[0.65rem] text-muted-foreground">{item.label}</dt>
@@ -134,9 +136,9 @@ export function PropertySpecsCard({ property }: { property: Property }) {
             {highlights.map((item) => (
               <li
                 key={item}
-                className="flex items-center gap-3 border border-border bg-card px-4 py-3 text-sm font-semibold text-ink"
+                className="flex items-center gap-3 border border-ice-deep bg-ice/75 px-4 py-3 text-sm font-semibold text-ink"
               >
-                <CheckCircle2 className="size-4.5 shrink-0 text-gold-deep" aria-hidden="true" />
+                <CheckCircle2 className="size-4.5 shrink-0 text-ink-soft" aria-hidden="true" />
                 <span>{item}</span>
               </li>
             ))}
@@ -171,12 +173,12 @@ export function PropertySpecsCard({ property }: { property: Property }) {
               return (
                 <li
                   key={`${landmark.category}-${landmark.name}`}
-                  className="inline-flex items-center gap-2.5 border border-border bg-card px-4 py-2.5 text-sm"
+                  className="inline-flex items-center gap-2.5 border border-ice-deep bg-ice/65 px-4 py-2.5 text-sm"
                 >
-                  <Icon className="size-4 shrink-0 text-gold-deep" aria-hidden="true" />
+                  <Icon className="size-4 shrink-0 text-ink-soft" aria-hidden="true" />
                   <span className="font-semibold text-ink">{landmark.name}</span>
                   {landmark.distance ? (
-                    <span className="font-num border-l border-border pl-2.5 text-xs font-bold text-gold-deep">
+                    <span className="font-num border-l border-ice-deep pl-2.5 text-xs font-bold text-ink-soft">
                       {landmark.distance}
                     </span>
                   ) : null}

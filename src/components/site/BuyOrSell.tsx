@@ -27,7 +27,7 @@ export function BuyOrSell() {
   const active = modes[mode];
 
   return (
-    <section className="bg-sand py-24 sm:py-32">
+    <section className="border-y border-ice-deep bg-ice py-24 sm:py-32">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div>
           <SectionHeading
@@ -71,9 +71,11 @@ export function BuyOrSell() {
         </div>
 
         <Reveal>
-          <div className="border border-border bg-card p-8 shadow-elegant sm:p-12">
-            <p className="eyebrow text-gold-deep">{active.eyebrow}</p>
-            <h3 className="mt-5 text-4xl leading-tight">{active.title}</h3>
+          <div className="border border-ice-deep border-t-4 border-t-ink bg-card p-8 shadow-elegant sm:p-12">
+            <p className="eyebrow inline-block border border-ice-deep bg-ice px-3 py-1 text-[0.65rem] text-ink-soft">
+              {active.eyebrow}
+            </p>
+            <h3 className="mt-5 text-4xl leading-tight text-ink">{active.title}</h3>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{active.text}</p>
             <div className="mt-10">
               <Button asChild variant="ink" size="xl">

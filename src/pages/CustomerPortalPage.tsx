@@ -114,7 +114,7 @@ function CustomerAuthPanel({ onAuthenticated }: { onAuthenticated: () => Promise
   }
 
   return (
-    <section className="py-20 sm:py-28">
+    <section className="border-b border-ice-deep bg-ice py-20 sm:py-28">
       <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
           <SectionHeading
@@ -138,8 +138,8 @@ function CustomerAuthPanel({ onAuthenticated }: { onAuthenticated: () => Promise
             </li>
           </ol>
 
-          <div className="mt-8 border border-border bg-sand p-5 text-xs text-muted-foreground">
-            <p className="eyebrow text-[0.65rem] text-gold-deep">Quick test login</p>
+          <div className="mt-8 border border-ice-deep bg-card p-5 text-xs text-muted-foreground">
+            <p className="eyebrow text-[0.65rem] text-ink-soft">Quick test login</p>
             <p className="mt-2">
               Email: <strong className="text-foreground">ravi@example.com</strong> · Password:{" "}
               <strong className="text-foreground">Customer123!</strong>
@@ -147,7 +147,7 @@ function CustomerAuthPanel({ onAuthenticated }: { onAuthenticated: () => Promise
           </div>
         </div>
 
-        <div className="border border-border bg-card p-7 shadow-elegant sm:p-10">
+        <div className="border border-ice-deep border-t-4 border-t-ink bg-card p-7 shadow-elegant sm:p-10">
           <div
             role="tablist"
             aria-label="Customer authentication"

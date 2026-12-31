@@ -67,7 +67,7 @@ export function PropertiesPage() {
         image={villa}
       />
 
-      <section className="py-20 sm:py-28">
+      <section className="border-b border-ice-deep bg-ice py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <PropertyExplorer
             items={publicProperties}

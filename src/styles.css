@@ -77,6 +77,9 @@
   --color-ink-foreground: var(--ink-foreground);
   --color-ink-muted: var(--ink-muted);
   --color-sand: var(--sand);
+  --color-ice: var(--ice);
+  --color-ice-deep: var(--ice-deep);
+  --color-blue-light: var(--blue-light);
   --font-display: "Cormorant Garamond", "Times New Roman", serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-num: "Manrope", ui-sans-serif, system-ui, sans-serif;
@@ -85,10 +88,10 @@
 
 :root {
   color-scheme: light;
-  accent-color: var(--gold-deep);
-  scrollbar-color: var(--ink-soft) var(--sand);
+  accent-color: var(--ink-soft);
+  scrollbar-color: var(--ink-soft) var(--ice);
   --radius: 0.125rem;
-  /* Midnight Navy (#14243A), Royal Blue (#263F59), Imperial Gold (#C5A15A), Warm Ivory (#F4EFE5), Charcoal (#333333) */
+  /* Midnight Navy (#14243A), Royal Blue (#263F59), Light Blue (--ice / --blue-light), Imperial Gold (#C5A15A), Warm Ivory (#F4EFE5) */
   --background: oklch(0.9533 0.0143 84.58);
   --foreground: oklch(0.3211 0 0);
   --card: oklch(0.9768 0.0086 84.57);
@@ -115,6 +118,9 @@
   --ink-foreground: oklch(0.9533 0.0143 84.58);
   --ink-muted: oklch(0.816 0.0261 255.58);
   --sand: oklch(0.915 0.0219 83.26);
+  --ice: oklch(0.938 0.028 242);
+  --ice-deep: oklch(0.882 0.045 242);
+  --blue-light: oklch(0.765 0.088 242);
   --chart-1: oklch(0.7267 0.0994 83.02);
   --chart-2: oklch(0.3599 0.055 250.48);
   --chart-3: oklch(0.2582 0.0471 256.62);
@@ -165,6 +171,9 @@
   --sidebar-accent-foreground: oklch(0.9533 0.0143 84.58);
   --sidebar-border: oklch(0.9533 0.0143 84.58 / 14%);
   --sidebar-ring: oklch(0.7267 0.0994 83.02);
+  --ice: oklch(0.31 0.05 250);
+  --ice-deep: oklch(0.39 0.06 248);
+  --blue-light: oklch(0.765 0.088 242);
 }
 
 @layer base {

@@ -30,7 +30,7 @@ export function HomePage() {
     <>
       <Hero />
 
-      <section className="bg-sand py-24 sm:py-32">
+      <section className="border-b border-ice-deep bg-ice py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
@@ -48,14 +48,15 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="py-24 sm:py-32">
+      <section className="bg-ink py-24 text-ink-foreground sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHeading
+            tone="dark"
             eyebrow="Property categories"
             title="Find the kind of place you have in mind"
           />
           <div className="mt-14">
-            <CategoriesGrid />
+            <CategoriesGrid tone="dark" />
           </div>
         </div>
       </section>
@@ -64,7 +65,7 @@ export function HomePage() {
 
       <HomeLoanSection />
 
-      <section className="border-t border-border/70 py-24 sm:py-32">
+      <section className="border-t border-ice-deep py-24 sm:py-32">
         <AboutSplit
           eyebrow={`About ${site.name}`}
           title="Property advice built on trust, not on listings"
@@ -83,7 +84,10 @@ export function HomePage() {
             Our story <ArrowRight className="size-4" />
           </Link>
         </AboutSplit>
-        <div className="mx-auto mt-24 max-w-7xl px-5 sm:px-8">
+      </section>
+
+      <section className="bg-ink py-16 text-ink-foreground sm:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <StatsBand />
         </div>
       </section>

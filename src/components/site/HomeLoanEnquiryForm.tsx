@@ -108,7 +108,10 @@ export function HomeLoanEnquiryForm({
 
   if (submitted) {
     return (
-      <div role="status" className="border border-border bg-card p-8 shadow-elegant sm:p-12">
+      <div
+        role="status"
+        className="border border-blue-light/30 bg-card p-8 text-card-foreground shadow-elegant sm:p-12"
+      >
         <CheckCircle2 className="size-10 text-gold-deep" strokeWidth={1.25} />
         <h3 className="mt-6 text-4xl">Home loan enquiry received.</h3>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
@@ -130,7 +133,7 @@ export function HomeLoanEnquiryForm({
       onSubmit={(e) => {
         void handleSubmit(e);
       }}
-      className="border border-border bg-card p-7 shadow-elegant sm:p-10"
+      className="border border-blue-light/30 border-t-4 border-t-gold bg-card p-7 text-card-foreground shadow-elegant sm:p-10"
     >
       <div className="space-y-5">
         <div className="grid gap-5 sm:grid-cols-2">

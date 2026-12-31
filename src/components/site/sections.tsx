@@ -60,13 +60,13 @@ export function ServicesGrid() {
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {services.map(({ Icon, title, text }, i) => (
         <Reveal key={title} delay={(i % 3) * 0.08} className="h-full">
-          <div className="group relative h-full border border-border bg-card p-5 transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-ink-foreground sm:p-6">
-            <Icon className="size-6 text-gold-deep transition-colors duration-300 group-hover:text-gold" strokeWidth={1.35} />
+          <div className="group relative h-full border border-ice-deep border-t-3 border-t-ink-soft bg-card p-5 transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-ink-foreground sm:p-6">
+            <Icon className="size-6 text-ink-soft transition-colors duration-300 group-hover:text-blue-light" strokeWidth={1.35} />
             <h3 className="mt-4 text-xl leading-snug">{title}</h3>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground transition-colors duration-300 group-hover:text-ink-muted">
               {text}
             </p>
-            <span className="font-num absolute top-5 right-6 text-base text-gold-deep/70 group-hover:text-gold/80">
+            <span className="font-num absolute top-5 right-6 text-base text-ink-soft/75 group-hover:text-blue-light">
               0{i + 1}
             </span>
           </div>
@@ -129,7 +129,8 @@ const categoryImages: Record<string, string> = {
   "investment-properties": penthouseImg,
 };
 
-export function CategoriesGrid() {
+export function CategoriesGrid({ tone = "light" }: { tone?: "light" | "dark" } = {}) {
+  const isDark = tone === "dark";
   return (
     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {categories.map((c, i) => {
@@ -140,9 +141,13 @@ export function CategoriesGrid() {
             <Reveal delay={(i % 3) * 0.08}>
               <Link
                 to={`/properties?category=${encodeURIComponent(c.slug)}`}
-                className="group block h-full overflow-hidden border border-border bg-card transition-all duration-500 hover:-translate-y-1 hover:border-gold-deep hover:shadow-elegant"
+                className={`group block h-full overflow-hidden border transition-all duration-500 hover:-translate-y-1 hover:shadow-elegant ${
+                  isDark
+                    ? "border-blue-light/25 bg-ink-soft text-ink-foreground hover:border-blue-light"
+                    : "border-ice-deep bg-card hover:border-ink"
+                }`}
               >
-                <div className="relative aspect-16/10 overflow-hidden bg-sand">
+                <div className="relative aspect-16/10 overflow-hidden bg-ink">
                   <img
                     src={image}
                     alt={c.name}
@@ -154,12 +159,28 @@ export function CategoriesGrid() {
                 <div className="flex items-start justify-between gap-4 p-6">
                   <div className="min-w-0">
                     <h3 className="text-2xl leading-tight">{c.name}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.blurb}</p>
-                    <p className="eyebrow font-num mt-4 text-[0.62rem] text-gold-deep">
+                    <p
+                      className={`mt-2 text-sm leading-relaxed ${
+                        isDark ? "text-ink-muted" : "text-muted-foreground"
+                      }`}
+                    >
+                      {c.blurb}
+                    </p>
+                    <p
+                      className={`eyebrow font-num mt-4 text-[0.62rem] ${
+                        isDark ? "text-blue-light" : "text-ink-soft"
+                      }`}
+                    >
                       {count} {count === 1 ? "listing" : "listings"}
                     </p>
                   </div>
-                  <ArrowUpRight className="mt-1 size-5 shrink-0 text-muted-foreground transition-all duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-gold-deep" />
+                  <ArrowUpRight
+                    className={`mt-1 size-5 shrink-0 transition-all duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 ${
+                      isDark
+                        ? "text-blue-light group-hover:text-gold"
+                        : "text-ink-soft group-hover:text-gold-deep"
+                    }`}
+                  />
                 </div>
               </Link>
             </Reveal>

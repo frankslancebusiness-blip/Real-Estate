@@ -20,7 +20,7 @@ export function ServicesPage() {
         image={commercial}
       />
 
-      <section className="py-24 sm:py-32">
+      <section className="border-b border-ice-deep bg-ice py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHeading
             eyebrow="What we do"

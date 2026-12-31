@@ -75,7 +75,7 @@ export function HomeLoanPage() {
         image={houseImg}
       />
 
-      <section className="py-20 sm:py-28">
+      <section className="border-b border-ice-deep bg-ice py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
@@ -92,7 +92,7 @@ export function HomeLoanPage() {
 
           <Reveal
             delay={0.08}
-            className="mt-10 border border-border bg-card p-5 shadow-elegant sm:p-6"
+            className="mt-10 border border-ice-deep border-t-4 border-t-ink bg-card p-5 shadow-elegant sm:p-6"
           >
             <div className="grid items-center gap-6 lg:grid-cols-[1.15fr_0.85fr]">
               <div>
@@ -217,13 +217,13 @@ export function HomeLoanPage() {
                       className={`cursor-pointer border px-3.5 py-2.5 text-left transition-colors ${
                         selected
                           ? "border-ink bg-ink text-ink-foreground"
-                          : "border-border bg-background text-foreground hover:border-gold-deep"
+                          : "border-ice-deep bg-ice/60 text-ink hover:border-ink"
                       }`}
                     >
                       <span className="block truncate text-xs font-bold">{p.title}</span>
                       <span
                         className={`font-num mt-0.5 block text-[0.7rem] font-semibold ${
-                          selected ? "text-gold" : "text-muted-foreground"
+                          selected ? "text-blue-light" : "text-ink-soft"
                         }`}
                       >
                         {p.price} · {p.type}
@@ -246,38 +246,39 @@ export function HomeLoanPage() {
         </div>
       </section>
 
-      <section id="apply" className="bg-sand py-20 sm:py-28">
+      <section id="apply" className="bg-ink py-20 text-ink-foreground sm:py-28">
         <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
             <SectionHeading
+              tone="dark"
               eyebrow="Step 2 · Loan application"
               title="Home loan application enquiry"
               intro="Ready to check your loan eligibility or lock in pre-approval? Send your details and our financing advisor will coordinate directly with partner banks."
             />
 
-            <ul className="mt-8 space-y-3 text-sm text-foreground">
+            <ul className="mt-8 space-y-3 text-sm text-ink-foreground">
               {loanHighlights.map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <Check className="mt-0.5 size-4 shrink-0 text-gold-deep" aria-hidden="true" />
+                  <Check className="mt-0.5 size-4 shrink-0 text-blue-light" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
 
-            <ul className="mt-10 space-y-4 border-t border-border pt-8 text-sm">
+            <ul className="mt-10 space-y-4 border-t border-blue-light/20 pt-8 text-sm">
               <li className="flex gap-3">
-                <Phone className="mt-0.5 size-4 shrink-0 text-gold-deep" aria-hidden="true" />
-                <ProtectedPhone />
+                <Phone className="mt-0.5 size-4 shrink-0 text-blue-light" aria-hidden="true" />
+                <ProtectedPhone tone="dark" />
               </li>
               <li className="flex gap-3">
-                <Mail className="mt-0.5 size-4 shrink-0 text-gold-deep" aria-hidden="true" />
-                <a href={`mailto:${site.email}`} className="break-all hover:text-gold-deep">
+                <Mail className="mt-0.5 size-4 shrink-0 text-blue-light" aria-hidden="true" />
+                <a href={`mailto:${site.email}`} className="break-all text-ink-muted hover:text-gold">
                   {site.email}
                 </a>
               </li>
               <li className="flex gap-3">
-                <Clock className="mt-0.5 size-4 shrink-0 text-gold-deep" aria-hidden="true" />
-                <span>{site.hours}</span>
+                <Clock className="mt-0.5 size-4 shrink-0 text-blue-light" aria-hidden="true" />
+                <span className="text-ink-muted">{site.hours}</span>
               </li>
             </ul>
           </div>

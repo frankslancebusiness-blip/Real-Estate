@@ -105,17 +105,25 @@ export function PropertyExplorer({
         <div className="flex flex-wrap items-center gap-3">
           <Button
             type="button"
-            variant={filterOpen ? "ink" : "outlineDark"}
+            variant={filterOpen ? "ink" : "gold"}
             size="lg"
             aria-expanded={filterOpen}
             aria-controls={panelId}
             onClick={() => setFilterOpen((v) => !v)}
-            className="eyebrow h-11 rounded-none px-5 text-[0.68rem]"
+            className={`eyebrow h-11 rounded-none px-6 text-[0.76rem] font-extrabold tracking-[0.22em] shadow-sm transition-all ${
+              filterOpen
+                ? "border border-ink hover:bg-ink-soft"
+                : "border border-gold-deep/60 hover:border-ink hover:bg-ink hover:text-ink-foreground"
+            }`}
           >
-            <SlidersHorizontal className="size-4" />
+            <SlidersHorizontal className="size-4" strokeWidth={2.25} />
             Filter
             {activeFilterCount > 0 ? (
-              <span className="ml-1 inline-flex size-5 items-center justify-center rounded-full bg-gold text-[0.62rem] font-bold text-ink">
+              <span
+                className={`ml-1 inline-flex size-5 items-center justify-center rounded-full text-[0.68rem] font-bold ${
+                  filterOpen ? "bg-gold text-ink" : "bg-ink text-gold"
+                }`}
+              >
                 {activeFilterCount}
               </span>
             ) : null}

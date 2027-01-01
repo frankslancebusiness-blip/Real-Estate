@@ -95,12 +95,14 @@ export function CategorySpecFields({
         </div>
       ) : null}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2">
         {fields.map((field) => {
           const currentVal = specs[field.key] ?? "";
           return (
-            <div key={field.key}>
-              <Label className="eyebrow text-[0.62rem] text-foreground">{field.label}</Label>
+            <div key={field.key} className="flex h-full flex-col justify-between">
+              <Label className="eyebrow text-[0.62rem] tracking-[0.12em] text-foreground">
+                {field.label}
+              </Label>
               {field.options ? (
                 <select
                   value={currentVal}

@@ -170,7 +170,7 @@ export function AdminPostForm({ publicSiteUrl, onPublished, onViewPublished }: P
   }
 
   return (
-    <div className="grid items-start gap-8 xl:grid-cols-[1.2fr_0.8fr]">
+    <div className="grid items-start gap-8 xl:grid-cols-[1.35fr_0.85fr]">
       <form
         onSubmit={(e) => {
           void handleSubmit(e);

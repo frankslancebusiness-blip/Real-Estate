@@ -109,12 +109,14 @@ export function AdminCategorySpecFields({
         </div>
       ) : null}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2">
         {fields.map((field) => {
           const val = specs[field.key] ?? "";
           return (
-            <label key={field.key} className="block">
-              <span className="eyebrow block text-[0.62rem] text-foreground">{field.label}</span>
+            <label key={field.key} className="flex h-full flex-col justify-between">
+              <span className="eyebrow block text-[0.62rem] tracking-[0.12em] text-foreground">
+                {field.label}
+              </span>
               {field.options ? (
                 <select
                   value={val}

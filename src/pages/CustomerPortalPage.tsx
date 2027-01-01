@@ -425,27 +425,37 @@ export function CustomerPortalPage() {
               </Button>
             </div>
 
-            <div className="mt-12 grid items-start gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-              <LandSubmissionForm
-                mode="customer"
-                onSubmitLand={(data) => submitCustomerLandApi(data)}
-                onSuccess={() => {
-                  void refreshAll();
-                }}
-              />
+            <div className="mt-10 space-y-14">
+              <div className="mx-auto max-w-4xl">
+                <LandSubmissionForm
+                  mode="customer"
+                  onSubmitLand={(data) => submitCustomerLandApi(data)}
+                  onSuccess={() => {
+                    void refreshAll();
+                  }}
+                />
+              </div>
 
-              <div className="min-w-0">
-                <h2 className="text-3xl sm:text-4xl">My submitted lands</h2>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Track whether your submission is pending review, approved, or needs updates.
-                </p>
+              <div className="border-t border-border pt-12">
+                <div className="flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <h2 className="text-3xl sm:text-4xl">My submitted lands</h2>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      Track whether your submission is pending review, approved, or needs updates.
+                    </p>
+                  </div>
+                  <span className="eyebrow font-num border border-border bg-sand px-3 py-1.5 text-[0.65rem] text-ink">
+                    {lands.length} {lands.length === 1 ? "Submission" : "Submissions"}
+                  </span>
+                </div>
 
-                <div className="mt-6 space-y-4">
+                <div className="mt-6 grid gap-5 lg:grid-cols-2">
                   {lands.length > 0 ? (
                     lands.map((land) => <CustomerSubmissionCard key={land.id} land={land} />)
                   ) : (
-                    <div className="border border-border bg-sand p-8 text-sm text-muted-foreground">
-                      You have not posted any lands yet. Fill out the form on the left to submit your first land listing.
+                    <div className="border border-border bg-sand p-8 text-sm text-muted-foreground lg:col-span-2">
+                      You have not posted any lands yet. Fill out the form above to submit your
+                      first land listing.
                     </div>
                   )}
                 </div>

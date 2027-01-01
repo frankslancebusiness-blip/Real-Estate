@@ -151,6 +151,7 @@ export function App() {
   function selectView(next: AdminView) {
     setView(next);
     setMobileNavOpen(false);
+    void loadState();
   }
 
   if (loading) {
@@ -545,7 +546,7 @@ export function App() {
 
           {view === "customers" ? (
             <div className="mt-8">
-              <CustomersTable customers={customers} lands={lands} />
+              <CustomersTable customers={customers} lands={lands} leads={leads} />
             </div>
           ) : null}
 

@@ -7,6 +7,7 @@ import { homeLoanApplicationSchema } from "../src/lib/home-loan";
 import { saveHomeLoanApplication } from "../src/lib/home-loan.server";
 import {
   customerLoginSchema,
+  customerPhoneLoginSchema,
   customerRegisterSchema,
   landSubmissionSchema,
   MAX_IMAGE_BYTES,
@@ -25,6 +26,7 @@ import {
   saveUploadedImages,
   submitCustomerLand,
 } from "../src/lib/land-portal.server";
+import { loginOrRegisterByPhone } from "../src/lib/phone-auth.server";
 import { sellerSchema } from "../src/lib/seller";
 import { saveSellerRequest } from "../src/lib/seller.server";
 
@@ -171,6 +173,30 @@ export async function handlePublicApiRequest(req: IncomingMessage, res: ServerRe
       const result = await loginCustomer(parsed.data);
       if (!result.ok) {
         sendJson(res, 401, result);
+        return;
+      }
+      sendJson(
+        res,
+        200,
+        { ok: true, customer: result.customer },
+        { "set-cookie": result.setCookie },
+      );
+      return;
+    }
+
+    if (method === "POST" && pathname === "/api/customer/phone-login") {
+      const raw = await readJsonBody(req);
+      const parsed = customerPhoneLoginSchema.safeParse(raw);
+      if (!parsed.success) {
+        sendJson(res, 400, {
+          ok: false,
+          error: parsed.error.issues[0]?.message ?? "Please enter a valid mobile number.",
+        });
+        return;
+      }
+      const result = await loginOrRegisterByPhone(parsed.data);
+      if (!result.ok) {
+        sendJson(res, 400, result);
         return;
       }
       sendJson(

@@ -23,8 +23,13 @@ type ContactState = {
   contact: PublicBusinessContact | null;
 };
 
+const PHONE_GATE_STORAGE_KEY = "aurelle_phone_gate_done";
+
 type ProtectedContactContextValue = ContactState & {
   isLoading: boolean;
+  phoneGateChecked: boolean;
+  phoneGateUnlocked: boolean;
+  completePhoneGate: () => void;
   refreshContact: () => Promise<void>;
   signOutCustomer: () => Promise<void>;
   recordLead: (input: {
@@ -63,6 +68,27 @@ export function ProtectedContactProvider({ children }: { children: ReactNode }) 
     contact: null,
   });
   const [isLoading, setIsLoading] = useState(true);
+  const [phoneGateChecked, setPhoneGateChecked] = useState(false);
+  const [phoneGateUnlocked, setPhoneGateUnlocked] = useState(false);
+
+  useEffect(() => {
+    try {
+      setPhoneGateUnlocked(window.sessionStorage.getItem(PHONE_GATE_STORAGE_KEY) === "1");
+    } catch {
+      setPhoneGateUnlocked(false);
+    } finally {
+      setPhoneGateChecked(true);
+    }
+  }, []);
+
+  const completePhoneGate = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(PHONE_GATE_STORAGE_KEY, "1");
+    } catch {
+      // SessionStorage may be blocked in strict privacy contexts.
+    }
+    setPhoneGateUnlocked(true);
+  }, []);
 
   const refreshContact = useCallback(async () => {
     try {
@@ -92,6 +118,12 @@ export function ProtectedContactProvider({ children }: { children: ReactNode }) 
         // Local cookie already cleared.
       }
     }
+    try {
+      window.sessionStorage.removeItem(PHONE_GATE_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors.
+    }
+    setPhoneGateUnlocked(false);
     setState({ authenticated: false, customer: null, contact: null });
   }, []);
 
@@ -128,6 +160,9 @@ export function ProtectedContactProvider({ children }: { children: ReactNode }) 
         customer: state.customer,
         contact: state.contact,
         isLoading,
+        phoneGateChecked,
+        phoneGateUnlocked,
+        completePhoneGate,
         refreshContact,
         signOutCustomer,
         recordLead,
@@ -146,6 +181,9 @@ export function useProtectedContact(): ProtectedContactContextValue {
       customer: null,
       contact: null,
       isLoading: false,
+      phoneGateChecked: true,
+      phoneGateUnlocked: true,
+      completePhoneGate: () => {},
       refreshContact: async () => {},
       signOutCustomer: async () => {},
       recordLead: async () => ({

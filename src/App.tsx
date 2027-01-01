@@ -4,6 +4,7 @@ import { FloatingWhatsApp } from "./components/site/FloatingWhatsApp";
 import { Footer } from "./components/site/Footer";
 import { Header } from "./components/site/Header";
 import { PageTransition } from "./components/site/PageTransition";
+import { PhoneWelcomeModal } from "./components/site/PhoneWelcomeModal";
 import { ProtectedContactProvider } from "./components/site/useProtectedContact";
 import { AboutPage } from "./pages/AboutPage";
 import { BuyPage } from "./pages/BuyPage";
@@ -57,6 +58,7 @@ export function App() {
       </PageTransition>
       <Footer />
       <FloatingWhatsApp />
+      <PhoneWelcomeModal />
     </ProtectedContactProvider>
   );
 }

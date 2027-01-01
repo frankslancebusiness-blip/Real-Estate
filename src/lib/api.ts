@@ -145,6 +145,21 @@ export async function loginCustomerApi(data: {
   return { ok: false, error };
 }
 
+export async function loginWithPhoneApi(data: {
+  phone: string;
+  fullName?: string;
+}): Promise<{ ok: true; customer: CustomerAccount } | { ok: false; error: string }> {
+  const raw = await postJsonRaw("/api/customer/phone-login", data);
+  if (isObjectRecord(raw) && raw["ok"] === true && isCustomerAccount(raw["customer"])) {
+    return { ok: true, customer: raw["customer"] };
+  }
+  const error =
+    isObjectRecord(raw) && typeof raw["error"] === "string"
+      ? raw["error"]
+      : "Could not verify your mobile number.";
+  return { ok: false, error };
+}
+
 export async function logoutCustomerApi(): Promise<{ ok: true }> {
   await postJsonRaw("/api/customer/logout", {});
   return { ok: true };

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isValidPhone } from "./enquiry";
 import type { CategorySlug, Property } from "./properties";
 import {
   areaUnitValues,
@@ -173,6 +174,24 @@ export const customerLoginSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address."),
   password: z.string().min(1, "Please enter your password."),
 });
+
+/** Extracts digits and takes last 10 digits for canonical Indian/international phone matching. */
+export function normalizePhoneDigits(value: string): string {
+  const digits = value.replace(/\D/g, "");
+  return digits.length > 10 ? digits.slice(-10) : digits;
+}
+
+export const customerPhoneLoginSchema = z.object({
+  phone: z
+    .string()
+    .trim()
+    .min(1, "Please enter your mobile number.")
+    .max(25, "Phone number is too long.")
+    .refine(isValidPhone, "Enter a valid phone number with 10 to 15 digits."),
+  fullName: z.string().trim().max(100).optional(),
+});
+
+export type CustomerPhoneLoginInput = z.infer<typeof customerPhoneLoginSchema>;
 
 export const adminLoginSchema = z.object({
   email: z.string().trim().email("Please enter a valid admin email."),

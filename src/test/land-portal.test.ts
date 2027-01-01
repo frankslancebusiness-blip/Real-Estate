@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  customerPhoneLoginSchema,
   formatCrorePrice,
   landSubmissionSchema,
   MAX_IMAGE_BYTES,
+  normalizePhoneDigits,
   parseAmenitiesText,
   slugifyTitle,
   validateImageFile,
@@ -61,5 +63,11 @@ describe("land portal validation and helpers", () => {
 
     const badType = validateImageFile({ name: "doc.pdf", type: "application/pdf", size: 1024 });
     expect(badType.ok).toBe(false);
+  });
+
+  it("validates and normalizes phone sign-in numbers", () => {
+    expect(normalizePhoneDigits("+91 98450 12345")).toBe("9845012345");
+    expect(customerPhoneLoginSchema.safeParse({ phone: "+91 98450 12345" }).success).toBe(true);
+    expect(customerPhoneLoginSchema.safeParse({ phone: "12345" }).success).toBe(false);
   });
 });

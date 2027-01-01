@@ -2,11 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   customerPhoneLoginSchema,
   formatCrorePrice,
+  landRecordToProperty,
   landSubmissionSchema,
   MAX_IMAGE_BYTES,
   normalizePhoneDigits,
   parseAmenitiesText,
   slugifyTitle,
+  validateDocumentFile,
   validateImageFile,
 } from "@/lib/land-portal";
 
@@ -69,5 +71,43 @@ describe("land portal validation and helpers", () => {
     expect(normalizePhoneDigits("+91 98450 12345")).toBe("9845012345");
     expect(customerPhoneLoginSchema.safeParse({ phone: "+91 98450 12345" }).success).toBe(true);
     expect(customerPhoneLoginSchema.safeParse({ phone: "12345" }).success).toBe(false);
+  });
+
+  it("validates Patta/Approval PDF & image documents and strips them from public properties", () => {
+    expect(
+      validateDocumentFile({ name: "patta.pdf", type: "application/pdf", size: 250_000 }).ok,
+    ).toBe(true);
+    expect(
+      validateDocumentFile({ name: "oversized.pdf", type: "application/pdf", size: MAX_IMAGE_BYTES + 1 })
+        .ok,
+    ).toBe(false);
+    expect(validateDocumentFile({ name: "script.exe", type: "application/x-msdownload", size: 100 }).ok).toBe(
+      false,
+    );
+
+    const pub = landRecordToProperty({
+      id: "land-1",
+      slug: "patta-verified-plot",
+      title: "Patta Verified Plot",
+      location: "Yelahanka, Bengaluru",
+      type: "Residential Plot",
+      categories: ["residential-plots"],
+      price: "₹3 Cr",
+      priceCrores: 3,
+      areaSqFt: 2400,
+      areaLabel: "Plot area",
+      images: ["/api/uploads/sample.jpg"],
+      pattaDocument: { url: "/api/uploads/patta.pdf", name: "patta.pdf" },
+      approvalDocument: { url: "/api/uploads/approval.pdf", name: "bda-approval.pdf" },
+      summary: "Verified residential plot.",
+      description: "Residential plot with full legal documentation.",
+      amenities: ["Clear title"],
+      submittedBy: "customer",
+      status: "approved",
+      createdAt: "2027-01-01T00:00:00.000Z",
+      updatedAt: "2027-01-01T00:00:00.000Z",
+    });
+    expect("pattaDocument" in pub).toBe(false);
+    expect("approvalDocument" in pub).toBe(false);
   });
 });

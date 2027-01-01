@@ -9,6 +9,7 @@ import {
   landSubmissionSchema,
   landTypeOptions,
   landTypeToCategory,
+  type LandDocumentAttachment,
   type LandRecord,
 } from "@/lib/land-portal";
 import { categories, type CategorySlug } from "@/lib/properties";
@@ -21,6 +22,7 @@ import {
   type PropertySpecs,
 } from "@/lib/property-specs";
 import { CategorySpecFields } from "./CategorySpecFields";
+import { DocumentUploadField } from "./DocumentUploadField";
 import { ImageUploadField } from "./ImageUploadField";
 
 type Props = {
@@ -61,6 +63,10 @@ export function LandSubmissionForm({ mode, onSubmitLand, onSuccess }: Props) {
   const [specs, setSpecs] = useState<PropertySpecs>({});
   const [landmarks, setLandmarks] = useState<NearbyLandmark[]>([]);
   const [images, setImages] = useState<string[]>([]);
+  const [pattaDocument, setPattaDocument] = useState<LandDocumentAttachment | undefined>(undefined);
+  const [approvalDocument, setApprovalDocument] = useState<LandDocumentAttachment | undefined>(
+    undefined,
+  );
   const [summary, setSummary] = useState("");
   const [description, setDescription] = useState("");
   const [amenitiesText, setAmenitiesText] = useState("");
@@ -112,6 +118,8 @@ export function LandSubmissionForm({ mode, onSubmitLand, onSuccess }: Props) {
       specs,
       ...(cleanedLandmarks.length > 0 ? { nearbyLandmarks: cleanedLandmarks } : {}),
       images,
+      ...(pattaDocument ? { pattaDocument } : {}),
+      ...(approvalDocument ? { approvalDocument } : {}),
       ...(isAdmin && summary.trim() ? { summary: summary.trim() } : {}),
       description,
       amenitiesText,
@@ -133,6 +141,8 @@ export function LandSubmissionForm({ mode, onSubmitLand, onSuccess }: Props) {
       setTitle("");
       setLocation("");
       setImages([]);
+      setPattaDocument(undefined);
+      setApprovalDocument(undefined);
       setSpecs({});
       setBedrooms("");
       setBathrooms("");
@@ -345,6 +355,13 @@ export function LandSubmissionForm({ mode, onSubmitLand, onSuccess }: Props) {
         />
 
         <ImageUploadField images={images} onChange={setImages} />
+
+        <DocumentUploadField
+          pattaDocument={pattaDocument}
+          approvalDocument={approvalDocument}
+          onPattaChange={setPattaDocument}
+          onApprovalChange={setApprovalDocument}
+        />
 
         {isAdmin ? (
           <div>

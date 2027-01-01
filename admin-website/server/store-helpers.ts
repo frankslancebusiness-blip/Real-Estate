@@ -5,10 +5,12 @@ import path from "node:path";
 import {
   leadStatusValues,
   MAX_IMAGES_PER_LISTING,
+  validateDocumentFile,
   validateImageFile,
   type AdminLeadUpdateInput,
   type AdminSettingsInput,
   type BusinessSettings,
+  type LandDocumentAttachment,
   type LandRecord,
   type LeadEnquiryType,
   type LeadStatus,
@@ -22,6 +24,7 @@ const extensionToMime: Record<string, string> = {
   png: "image/png",
   webp: "image/webp",
   avif: "image/avif",
+  pdf: "application/pdf",
 };
 
 export const DATA_DIR = path.resolve(
@@ -262,10 +265,38 @@ export async function saveAdminImages(
   return { ok: true, urls };
 }
 
+export async function saveAdminDocument(
+  file: File,
+): Promise<{ ok: true; document: LandDocumentAttachment } | { ok: false; error: string; status: number }> {
+  const check = validateDocumentFile(file);
+  if (!check.ok) {
+    return { ok: false, error: check.error, status: 400 };
+  }
+  const sb = getSupabaseServerClient();
+  if (sb) {
+    const objectPath = `documents/${randomUUID()}.${check.ext}`;
+    const bytes = Buffer.from(await file.arrayBuffer());
+    const contentType = extensionToMime[check.ext] ?? file.type;
+    const { error } = await sb.storage
+      .from(SUPABASE_BUCKET)
+      .upload(objectPath, bytes, { contentType, upsert: false });
+    if (error) {
+      return { ok: false, error: "Cloud document upload failed.", status: 500 };
+    }
+    const { data: urlData } = sb.storage.from(SUPABASE_BUCKET).getPublicUrl(objectPath);
+    return { ok: true, document: { url: urlData.publicUrl, name: file.name } };
+  }
+  await ensureDirs();
+  const filename = `${randomUUID()}.${check.ext}`;
+  const bytes = Buffer.from(await file.arrayBuffer());
+  await writeFile(path.join(UPLOADS_DIR, filename), bytes);
+  return { ok: true, document: { url: `/api/uploads/${filename}`, name: file.name } };
+}
+
 export async function readAdminUploadedImage(
   name: string,
 ): Promise<{ buffer: Buffer; contentType: string } | null> {
-  const match = /^([a-f0-9-]+)\.(jpg|jpeg|png|webp|avif)$/i.exec(name);
+  const match = /^([a-f0-9-]+)\.(jpg|jpeg|png|webp|avif|pdf)$/i.exec(name);
   const ext = match?.[2]?.toLowerCase();
   if (!match || !ext) return null;
   const contentType = extensionToMime[ext];

@@ -23,6 +23,7 @@ import {
   loginCustomer,
   readUploadedImage,
   registerCustomer,
+  saveUploadedDocument,
   saveUploadedImages,
   submitCustomerLand,
 } from "../src/lib/land-portal.server";
@@ -80,9 +81,35 @@ export async function handlePublicApiRequest(req: IncomingMessage, res: ServerRe
       }
       res.writeHead(200, {
         "content-type": img.contentType,
+        "content-disposition": "inline",
         "cache-control": "public, max-age=31536000, immutable",
       });
       res.end(img.buffer);
+      return;
+    }
+
+    if (method === "POST" && pathname === "/api/uploads/documents") {
+      const contentLength = Number(req.headers["content-length"] ?? "0");
+      if (Number.isFinite(contentLength) && contentLength > MAX_IMAGE_BYTES + 256 * 1024) {
+        sendJson(res, 413, { ok: false, error: "Document too large. Max 5 MB allowed." });
+        return;
+      }
+      const contentType = req.headers["content-type"] ?? "";
+      const rawBody = await readRawBody(req, MAX_IMAGE_BYTES + 256 * 1024);
+      const formData = await new Response(new Uint8Array(rawBody), {
+        headers: contentType ? { "content-type": contentType } : {},
+      }).formData();
+      const entry = formData.get("file");
+      if (!(entry instanceof File)) {
+        sendJson(res, 400, { ok: false, error: "Please attach a document file." });
+        return;
+      }
+      const result = await saveUploadedDocument(cookieHeader, entry);
+      if (!result.ok) {
+        sendJson(res, result.status, { ok: false, error: result.error });
+        return;
+      }
+      sendJson(res, 201, { ok: true, document: result.document });
       return;
     }
 

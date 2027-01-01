@@ -5,9 +5,11 @@ import path from "node:path";
 import type {
   BusinessSettings,
   CustomerAccount,
+  LandDocumentAttachment,
   LandRecord,
   PropertyLead,
 } from "./land-portal";
+import { landDocumentSchema } from "./land-portal";
 import type { CategorySlug } from "./properties";
 import {
   areaUnitValues,
@@ -76,6 +78,8 @@ export type SupabaseLandRow = {
   specs?: unknown;
   nearby_landmarks?: unknown;
   images: string[];
+  patta_document?: unknown;
+  approval_document?: unknown;
   summary: string;
   description: string;
   amenities: string[];
@@ -278,9 +282,16 @@ function isAvailabilityStatus(value: unknown): value is AvailabilityStatus {
   return typeof value === "string" && availabilityStatusValues.some((s) => s === value);
 }
 
+function parseDocField(raw: unknown): LandDocumentAttachment | undefined {
+  const res = landDocumentSchema.safeParse(raw);
+  return res.success ? res.data : undefined;
+}
+
 export function mapSupabaseLandRow(row: SupabaseLandRow): LandRecord {
   const validCategories = (row.categories ?? []).filter(isCategorySlug);
   const parsedSpecs = propertySpecsSchema.safeParse(row.specs);
+  const pattaDocument = parseDocField(row.patta_document);
+  const approvalDocument = parseDocField(row.approval_document);
   const parsedLandmarks = Array.isArray(row.nearby_landmarks)
     ? row.nearby_landmarks
         .map((item) => nearbyLandmarkSchema.safeParse(item))
@@ -311,6 +322,8 @@ export function mapSupabaseLandRow(row: SupabaseLandRow): LandRecord {
     ...(parsedSpecs.success ? { specs: parsedSpecs.data } : {}),
     ...(parsedLandmarks && parsedLandmarks.length > 0 ? { nearbyLandmarks: parsedLandmarks } : {}),
     images: row.images ?? [],
+    ...(pattaDocument ? { pattaDocument } : {}),
+    ...(approvalDocument ? { approvalDocument } : {}),
     summary: row.summary,
     description: row.description,
     amenities: row.amenities ?? [],

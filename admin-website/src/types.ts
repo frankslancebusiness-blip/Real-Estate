@@ -21,6 +21,44 @@ export const imageMimeToExtension: Record<string, string> = {
   "image/avif": "avif",
 };
 
+export const docMimeToExtension: Record<string, string> = {
+  ...imageMimeToExtension,
+  "application/pdf": "pdf",
+};
+
+export const landDocumentSchema = z.object({
+  url: z.string().trim().min(1),
+  name: z.string().trim().min(1).max(160),
+});
+export type LandDocumentAttachment = z.infer<typeof landDocumentSchema>;
+
+export function validateDocumentFile(file: {
+  name: string;
+  type: string;
+  size: number;
+}): { ok: true; ext: string } | { ok: false; error: string } {
+  const mime = file.type.toLowerCase();
+  const extFromName = file.name.toLowerCase().endsWith(".pdf") ? "pdf" : undefined;
+  const ext = docMimeToExtension[mime] ?? extFromName;
+  if (!ext) {
+    return {
+      ok: false,
+      error: `Unsupported file (${file.name}). Upload PDF, JPG, PNG, WebP, or AVIF (max 5 MB).`,
+    };
+  }
+  if (file.size <= 0) {
+    return { ok: false, error: `${file.name} appears to be empty.` };
+  }
+  if (file.size > MAX_IMAGE_BYTES) {
+    const mb = (file.size / (1024 * 1024)).toFixed(1);
+    return {
+      ok: false,
+      error: `${file.name} is ${mb} MB. Each document must be max 5 MB.`,
+    };
+  }
+  return { ok: true, ext };
+}
+
 export function validateImageFile(file: {
   name: string;
   type: string;
@@ -140,6 +178,8 @@ export type LandRecord = {
   availabilityStatus?: AvailabilityStatus | undefined;
   mapQuery?: string | undefined;
   images: string[];
+  pattaDocument?: LandDocumentAttachment | undefined;
+  approvalDocument?: LandDocumentAttachment | undefined;
   summary: string;
   description: string;
   amenities: string[];
@@ -185,6 +225,8 @@ export const adminLandSchema = z.object({
   availabilityStatus: z.enum(availabilityStatusValues).default("Available"),
   mapQuery: z.string().trim().max(180).optional(),
   images: z.array(z.string().trim().min(1)).min(1, "Please upload at least one image.").max(8),
+  pattaDocument: landDocumentSchema.optional(),
+  approvalDocument: landDocumentSchema.optional(),
   summary: z.string().trim().max(240).optional(),
   description: z.string().trim().min(10, "Please enter a description (at least 10 characters).").max(2000),
   amenitiesText: z.string().trim().max(1000).default(""),

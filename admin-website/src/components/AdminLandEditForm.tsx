@@ -15,9 +15,11 @@ import {
   landTypeOptions,
   landTypeToCategory,
   type CategorySlug,
+  type LandDocumentAttachment,
   type LandRecord,
 } from "../types";
 import { AdminCategorySpecFields } from "./AdminCategorySpecFields";
+import { AdminDocumentUpload } from "./AdminDocumentUpload";
 import { AdminImageUpload } from "./AdminImageUpload";
 
 type Props = {
@@ -55,6 +57,12 @@ export function AdminLandEditForm({ land, onSaved, onCancel }: Props) {
   const [specs, setSpecs] = useState<PropertySpecs>(land.specs ?? {});
   const [landmarks, setLandmarks] = useState<NearbyLandmark[]>(land.nearbyLandmarks ?? []);
   const [images, setImages] = useState<string[]>(land.images);
+  const [pattaDocument, setPattaDocument] = useState<LandDocumentAttachment | undefined>(
+    land.pattaDocument,
+  );
+  const [approvalDocument, setApprovalDocument] = useState<LandDocumentAttachment | undefined>(
+    land.approvalDocument,
+  );
   const [summary, setSummary] = useState(land.summary);
   const [description, setDescription] = useState(land.description);
   const [amenitiesText, setAmenitiesText] = useState(land.amenities.join(", "));
@@ -115,6 +123,8 @@ export function AdminLandEditForm({ land, onSaved, onCancel }: Props) {
       specs,
       ...(cleanedLandmarks.length > 0 ? { nearbyLandmarks: cleanedLandmarks } : {}),
       images,
+      ...(pattaDocument ? { pattaDocument } : {}),
+      ...(approvalDocument ? { approvalDocument } : {}),
       ...(summary.trim() ? { summary: summary.trim() } : {}),
       description,
       amenitiesText,
@@ -347,6 +357,13 @@ export function AdminLandEditForm({ land, onSaved, onCancel }: Props) {
         />
 
         <AdminImageUpload images={images} onChange={setImages} />
+
+        <AdminDocumentUpload
+          pattaDocument={pattaDocument}
+          approvalDocument={approvalDocument}
+          onPattaChange={setPattaDocument}
+          onApprovalChange={setApprovalDocument}
+        />
 
         <div>
           <label htmlFor={summaryId} className="eyebrow block text-[0.58rem] text-foreground">

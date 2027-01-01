@@ -10,6 +10,7 @@ import {
 } from "../src/property-specs";
 import {
   formatCrorePrice,
+  landDocumentSchema,
   landTypeToCategory,
   parseAmenitiesText,
   slugifyTitle,
@@ -19,6 +20,7 @@ import {
   type BusinessSettings,
   type CategorySlug,
   type CustomerSummary,
+  type LandDocumentAttachment,
   type LandRecord,
   type PropertyLead,
 } from "../src/types";
@@ -67,6 +69,8 @@ type SupabaseLandRow = {
   specs?: unknown;
   nearby_landmarks?: unknown;
   images: string[];
+  patta_document?: unknown;
+  approval_document?: unknown;
   summary: string;
   description: string;
   amenities: string[];
@@ -178,9 +182,16 @@ function isAvailabilityStatus(value: unknown): value is AvailabilityStatus {
   return typeof value === "string" && availabilityStatusValues.some((s) => s === value);
 }
 
+function parseDocField(raw: unknown): LandDocumentAttachment | undefined {
+  const res = landDocumentSchema.safeParse(raw);
+  return res.success ? res.data : undefined;
+}
+
 function mapSupabaseLandRow(row: SupabaseLandRow): LandRecord {
   const validCategories = (row.categories ?? []).filter(isCategorySlug);
   const parsedSpecs = propertySpecsSchema.safeParse(row.specs);
+  const pattaDocument = parseDocField(row.patta_document);
+  const approvalDocument = parseDocField(row.approval_document);
   const parsedLandmarks = Array.isArray(row.nearby_landmarks)
     ? row.nearby_landmarks
         .map((item) => nearbyLandmarkSchema.safeParse(item))
@@ -211,6 +222,8 @@ function mapSupabaseLandRow(row: SupabaseLandRow): LandRecord {
     ...(parsedSpecs.success ? { specs: parsedSpecs.data } : {}),
     ...(parsedLandmarks && parsedLandmarks.length > 0 ? { nearbyLandmarks: parsedLandmarks } : {}),
     images: row.images ?? [],
+    ...(pattaDocument ? { pattaDocument } : {}),
+    ...(approvalDocument ? { approvalDocument } : {}),
     summary: row.summary,
     description: row.description,
     amenities: row.amenities ?? [],
@@ -368,6 +381,8 @@ function buildNewAdminRecord(
       ? { nearbyLandmarks: input.nearbyLandmarks }
       : {}),
     images: input.images,
+    ...(input.pattaDocument ? { pattaDocument: input.pattaDocument } : {}),
+    ...(input.approvalDocument ? { approvalDocument: input.approvalDocument } : {}),
     summary,
     description: cleanDescription,
     amenities: parseAmenitiesText(input.amenitiesText),
@@ -406,6 +421,8 @@ export async function createAdminLand(input: AdminLandInput): Promise<LandRecord
       specs: record.specs ?? {},
       nearby_landmarks: record.nearbyLandmarks ?? [],
       images: record.images,
+      ...(record.pattaDocument ? { patta_document: record.pattaDocument } : {}),
+      ...(record.approvalDocument ? { approval_document: record.approvalDocument } : {}),
       summary: record.summary,
       description: record.description,
       amenities: record.amenities,
@@ -464,6 +481,8 @@ export async function updateLand(input: AdminUpdateLandInput): Promise<LandRecor
         specs: input.specs ?? {},
         nearby_landmarks: input.nearbyLandmarks ?? [],
         images: input.images,
+        patta_document: input.pattaDocument ?? null,
+        approval_document: input.approvalDocument ?? null,
         summary,
         description: cleanDescription,
         amenities,
@@ -502,6 +521,8 @@ export async function updateLand(input: AdminUpdateLandInput): Promise<LandRecor
       ...(input.specs ? { specs: input.specs } : {}),
       ...(input.nearbyLandmarks ? { nearbyLandmarks: input.nearbyLandmarks } : {}),
       images: input.images,
+      pattaDocument: input.pattaDocument,
+      approvalDocument: input.approvalDocument,
       summary,
       description: cleanDescription,
       amenities,

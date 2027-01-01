@@ -299,6 +299,33 @@ function CustomerSubmissionCard({ land }: { land: LandRecord }) {
 
         <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{land.description}</p>
 
+        {land.pattaDocument || land.approvalDocument ? (
+          <div className="mt-3 flex flex-wrap gap-2 text-xs">
+            {land.pattaDocument ? (
+              <a
+                href={land.pattaDocument.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 border border-border bg-background px-2.5 py-1 font-medium text-ink hover:border-gold-deep"
+              >
+                Patta: {land.pattaDocument.name}
+                <ExternalLink className="size-3 text-gold-deep" aria-hidden="true" />
+              </a>
+            ) : null}
+            {land.approvalDocument ? (
+              <a
+                href={land.approvalDocument.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 border border-border bg-background px-2.5 py-1 font-medium text-ink hover:border-gold-deep"
+              >
+                Approval: {land.approvalDocument.name}
+                <ExternalLink className="size-3 text-gold-deep" aria-hidden="true" />
+              </a>
+            ) : null}
+          </div>
+        ) : null}
+
         {land.adminNote ? (
           <p className="mt-3 border-l-2 border-gold-deep pl-3 text-xs text-foreground">
             Admin note: {land.adminNote}

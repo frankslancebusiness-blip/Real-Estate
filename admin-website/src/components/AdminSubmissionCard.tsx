@@ -2,6 +2,7 @@ import {
   CheckCircle2,
   Clock,
   ExternalLink,
+  FileCheck2,
   Mail,
   MapPin,
   Pencil,
@@ -202,6 +203,44 @@ export function AdminSubmissionCard({ land, publicSiteUrl, onChanged }: Props) {
           ) : null}
 
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{land.description}</p>
+
+          <div className="mt-3 flex flex-wrap gap-2 border border-border bg-background px-3.5 py-2.5 text-xs">
+            <span className="eyebrow mr-1 self-center text-[0.58rem] text-muted-foreground">
+              Documents:
+            </span>
+            {land.pattaDocument ? (
+              <a
+                href={land.pattaDocument.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 border border-gold-deep/40 bg-sand px-2.5 py-1 font-semibold text-ink hover:border-ink"
+              >
+                <FileCheck2 className="size-3.5 text-gold-deep" aria-hidden="true" />
+                Patta: {land.pattaDocument.name}
+                <ExternalLink className="size-3" aria-hidden="true" />
+              </a>
+            ) : (
+              <span className="border border-border bg-card px-2.5 py-1 text-muted-foreground">
+                Patta: Not uploaded
+              </span>
+            )}
+            {land.approvalDocument ? (
+              <a
+                href={land.approvalDocument.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 border border-gold-deep/40 bg-sand px-2.5 py-1 font-semibold text-ink hover:border-ink"
+              >
+                <FileCheck2 className="size-3.5 text-gold-deep" aria-hidden="true" />
+                Approval: {land.approvalDocument.name}
+                <ExternalLink className="size-3" aria-hidden="true" />
+              </a>
+            ) : (
+              <span className="border border-border bg-card px-2.5 py-1 text-muted-foreground">
+                Approval Doc: Not uploaded
+              </span>
+            )}
+          </div>
 
           {land.amenities.length > 0 ? (
             <ul className="mt-3 flex flex-wrap gap-1.5">

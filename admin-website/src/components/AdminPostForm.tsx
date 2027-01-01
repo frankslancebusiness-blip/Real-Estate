@@ -16,10 +16,12 @@ import {
   landTypeToCategory,
   parseAmenitiesText,
   type CategorySlug,
+  type LandDocumentAttachment,
   type LandRecord,
 } from "../types";
 import { AdminCategorySpecFields } from "./AdminCategorySpecFields";
 import { AdminDetailsPreview } from "./AdminDetailsPreview";
+import { AdminDocumentUpload } from "./AdminDocumentUpload";
 import { AdminImageUpload } from "./AdminImageUpload";
 
 type Props = {
@@ -53,6 +55,10 @@ export function AdminPostForm({ publicSiteUrl, onPublished, onViewPublished }: P
   const [specs, setSpecs] = useState<PropertySpecs>({});
   const [landmarks, setLandmarks] = useState<NearbyLandmark[]>([]);
   const [images, setImages] = useState<string[]>([]);
+  const [pattaDocument, setPattaDocument] = useState<LandDocumentAttachment | undefined>(undefined);
+  const [approvalDocument, setApprovalDocument] = useState<LandDocumentAttachment | undefined>(
+    undefined,
+  );
   const [summary, setSummary] = useState("");
   const [description, setDescription] = useState("");
   const [amenitiesText, setAmenitiesText] = useState("");
@@ -117,6 +123,8 @@ export function AdminPostForm({ publicSiteUrl, onPublished, onViewPublished }: P
       specs,
       ...(cleanedLandmarks.length > 0 ? { nearbyLandmarks: cleanedLandmarks } : {}),
       images,
+      ...(pattaDocument ? { pattaDocument } : {}),
+      ...(approvalDocument ? { approvalDocument } : {}),
       ...(summary.trim() ? { summary: summary.trim() } : {}),
       description,
       amenitiesText,
@@ -144,6 +152,8 @@ export function AdminPostForm({ publicSiteUrl, onPublished, onViewPublished }: P
       setTitle("");
       setLocation("");
       setImages([]);
+      setPattaDocument(undefined);
+      setApprovalDocument(undefined);
       setSpecs({});
       setBedrooms("");
       setBathrooms("");
@@ -351,6 +361,13 @@ export function AdminPostForm({ publicSiteUrl, onPublished, onViewPublished }: P
           />
 
           <AdminImageUpload images={images} onChange={setImages} />
+
+          <AdminDocumentUpload
+            pattaDocument={pattaDocument}
+            approvalDocument={approvalDocument}
+            onPattaChange={setPattaDocument}
+            onApprovalChange={setApprovalDocument}
+          />
 
           <div>
             <label htmlFor={summaryId} className="eyebrow block text-[0.65rem] text-foreground">

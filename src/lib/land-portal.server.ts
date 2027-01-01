@@ -10,10 +10,12 @@ import {
   MAX_IMAGES_PER_LISTING,
   parseAmenitiesText,
   slugifyTitle,
+  validateDocumentFile,
   validateImageFile,
   type CustomerAccount,
   type CustomerLoginInput,
   type CustomerRegisterInput,
+  type LandDocumentAttachment,
   type LandRecord,
   type LandSubmissionInput,
 } from "./land-portal";
@@ -44,6 +46,7 @@ const extensionToMime: Record<string, string> = {
   png: "image/png",
   webp: "image/webp",
   avif: "image/avif",
+  pdf: "application/pdf",
 };
 
 function toPublicCustomer(customer: StoredCustomer): CustomerAccount {
@@ -290,6 +293,8 @@ function buildCustomerLandRecord(
       ? { nearbyLandmarks: input.nearbyLandmarks }
       : {}),
     images: input.images,
+    ...(input.pattaDocument ? { pattaDocument: input.pattaDocument } : {}),
+    ...(input.approvalDocument ? { approvalDocument: input.approvalDocument } : {}),
     summary,
     description: cleanDescription,
     amenities: parseAmenitiesText(input.amenitiesText),
@@ -342,6 +347,8 @@ export async function submitCustomerLand(
       specs: record.specs ?? {},
       nearby_landmarks: record.nearbyLandmarks ?? [],
       images: record.images,
+      ...(record.pattaDocument ? { patta_document: record.pattaDocument } : {}),
+      ...(record.approvalDocument ? { approval_document: record.approvalDocument } : {}),
       summary: record.summary,
       description: record.description,
       amenities: record.amenities,
@@ -477,10 +484,47 @@ export async function saveUploadedImages(
   return { ok: true, urls };
 }
 
+export async function saveUploadedDocument(
+  cookieHeader: string | undefined,
+  file: File,
+): Promise<
+  | { ok: true; document: LandDocumentAttachment }
+  | { ok: false; error: string; status: number }
+> {
+  const customer = await getCustomerSession(cookieHeader);
+  if (!customer) {
+    return { ok: false, error: "Please sign in before uploading documents.", status: 401 };
+  }
+  const check = validateDocumentFile(file);
+  if (!check.ok) {
+    return { ok: false, error: check.error, status: 400 };
+  }
+  const sb = getSupabaseServerClient();
+  if (sb) {
+    const objectPath = `documents/${randomUUID()}.${check.ext}`;
+    const bytes = Buffer.from(await file.arrayBuffer());
+    const contentType = extensionToMime[check.ext] ?? file.type;
+    const { error } = await sb.storage
+      .from(SUPABASE_BUCKET)
+      .upload(objectPath, bytes, { contentType, upsert: false });
+    if (error) {
+      return { ok: false, error: "Failed to upload document to cloud storage.", status: 500 };
+    }
+    const { data: urlData } = sb.storage.from(SUPABASE_BUCKET).getPublicUrl(objectPath);
+    return { ok: true, document: { url: urlData.publicUrl, name: file.name } };
+  }
+
+  await ensureDirs();
+  const filename = `${randomUUID()}.${check.ext}`;
+  const bytes = Buffer.from(await file.arrayBuffer());
+  await writeFile(path.join(UPLOADS_DIR, filename), bytes);
+  return { ok: true, document: { url: `/api/uploads/${filename}`, name: file.name } };
+}
+
 export async function readUploadedImage(
   name: string,
 ): Promise<{ buffer: Buffer; contentType: string } | null> {
-  const match = /^([a-f0-9-]+)\.(jpg|jpeg|png|webp|avif)$/i.exec(name);
+  const match = /^([a-f0-9-]+)\.(jpg|jpeg|png|webp|avif|pdf)$/i.exec(name);
   const ext = match?.[2]?.toLowerCase();
   if (!match || !ext) return null;
 
